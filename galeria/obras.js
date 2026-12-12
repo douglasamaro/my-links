@@ -62,7 +62,6 @@ window.SITE = {
     { id: "a-deriva", colecao: "algo-novo", titulo: "À deriva", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: 300, status: "disponivel",
       img: "imagens/a-deriva.jpg", link: "",
-      versiculo: { texto: "A qual temos como âncora da alma, segura e firme.", ref: "Hebreus 6:19" },
       texto: "Um barco sozinho, um céu em brasa e um mar escuro.",
       tipo: "mar", paleta: ["#c98a52", "#f0c49a", "#f3c35b", "#2f4f7a", "#d2552e"] },
     { id: "jesus-no-barco", colecao: "algo-novo", titulo: "Jesus no barco", ano: "",

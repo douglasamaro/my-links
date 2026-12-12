@@ -215,7 +215,7 @@ const paginaColecao = c => topo + `
   <div class="pc-cab"><div><p class="pre">${S.colecoes.indexOf(c) === 0 ? 'Primeira coleção' : 'Coleção'}</p><h1 class="d">${esc(c.nome)}</h1></div>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}</div>
   <div class="quadros">${obrasDe(c).map(o => `
     <button class="quadro" data-id="${esc(o.id)}"><span class="area">${img(o)}</span>
-      <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`).join('')}</div>
+      <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${[o.versiculo?.ref, P.medida(o)].filter(Boolean).map(esc).join(' · ')}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`).join('')}</div>
 </section>` + contato;
 // #/nome-da-coleção abre a página da coleção; o resto é a página inicial (o botão voltar funciona)
 function rota() {
