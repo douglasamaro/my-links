@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<title>Protótipo C · Uma obra por tela</title>
+<style>
+html{scroll-snap-type:y proximity}
+.tela{min-height:100svh;scroll-snap-align:start;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:76px clamp(16px,5vw,60px) 22px;gap:18px}
+.capa{display:grid;place-content:center;text-align:center;gap:12px}
+.capa h1{font-size:clamp(76px,14vw,200px)}
+.capa h1 em{color:var(--luz)}
+.capa .verso{border:0;padding:0;max-width:24em;margin:0 auto;font-size:clamp(20px,2.4vw,30px)}
+.miniaturas{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.miniaturas a{display:block;width:54px;height:54px;overflow:hidden;border-radius:6px}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.descer{color:var(--suave);font-size:14px;margin-top:18px}
+.quadro{display:grid;place-items:center;min-height:0}
+.quadro img{max-width:100%;max-height:calc(100svh - 210px);width:auto;height:auto;object-fit:contain;box-shadow:0 30px 60px -28px rgba(60,40,20,.5),0 3px 8px rgba(40,30,20,.1)}
+.legenda{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;max-width:1100px;width:100%;margin:0 auto;border-top:1px solid var(--linha);padding-top:14px}
+.legenda h2{font-size:clamp(30px,3.4vw,46px)}
+.legenda .ref{font:italic 17px var(--serif);color:var(--suave)}
+.legenda details{flex-basis:100%}
+.legenda summary{cursor:pointer;font-size:14px;color:var(--suave);list-style:none;display:inline-flex;gap:6px;min-height:36px;align-items:center}
+.legenda summary::after{content:"+"}
+.legenda details[open] summary::after{content:"−"}
+.legenda details .verso{margin:8px 0 12px}
+.legenda details p{color:#45403a;max-width:40em;margin:0 0 14px}
+.lado{display:grid;justify-items:end;gap:8px}
+.pontos{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:5}
+.pontos a{width:8px;height:8px;border-radius:50%;background:rgba(31,29,26,.2);display:block}
+.pontos a.on{background:var(--tinta)}
+@media (max-width:760px){.lado{justify-items:start}.pontos{right:6px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../obras.js"></script>
+<script src="comum.js"></script>
+<script>
+$('#app').innerHTML = P.topo() + `
+<section class="tela capa" id="inicio"><div><p class="rot">Primeira coleção</p><h1>Algo <em>novo</em></h1>${P.verso(P.col.versiculo)}
+  <nav class="miniaturas" aria-label="Obras">${P.obras.map(o => `<a href="#${esc(o.id)}" aria-label="${esc(o.titulo)}"><img src="${P.img(o)}" alt="" loading="lazy"></a>`).join('')}</nav>
+  <p class="descer">Role para ver uma obra por vez ↓</p></div></section>
+<main id="obras">${P.obras.map((o, i) => `
+  <section class="tela" id="${esc(o.id)}">
+    <figure class="quadro" style="margin:0"><img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></figure>
+    <div class="legenda"><div><h2>${esc(o.titulo)}</h2><span class="ref">${esc(o.versiculo?.ref || '')}</span></div>
+      <div class="lado">${P.status(o)}${P.interesse(o)}</div>
+      <details><summary>Versículo e história</summary>${P.verso(o.versiculo)}<p>${esc(o.texto)}</p><p style="color:var(--suave);font-size:14px">${esc(P.meta(o))}</p></details></div>
+  </section>`).join('')}</main>` + P.sobre() + P.contato() +
+  `<nav class="pontos" aria-hidden="true">${P.obras.map(o => `<a href="#${esc(o.id)}" tabindex="-1"></a>`).join('')}</nav>`;
+// marca o ponto da obra visível
+const pts = $$('.pontos a');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pts.forEach(p => p.classList.toggle('on', p.hash === '#' + e.target.id)); }), { threshold: .55 });
+$$('#obras .tela').forEach(s => io.observe(s));
+P.aparecer();
+</script>
+</body>
+</html>

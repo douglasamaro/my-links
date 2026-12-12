@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<title>Protótipo A · Catálogo editorial</title>
+<style>
+.capa{max-width:1200px;margin:0 auto;padding:clamp(60px,12vw,150px) clamp(20px,5vw,60px) clamp(40px,7vw,90px)}
+.capa h1{font-size:clamp(76px,13vw,190px);letter-spacing:-.02em}
+.capa h1 em{color:var(--luz)}
+.capa .verso{font-size:clamp(22px,2.4vw,32px);max-width:24em;margin:26px 0 18px}
+.capa p{max-width:36em;color:#45403a}
+.obra{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1260px;margin:0 auto;padding:clamp(48px,8vw,110px) clamp(20px,5vw,60px);border-top:1px solid var(--linha)}
+.obra:nth-child(even) .foto{order:2}
+.foto img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(60,40,20,.45)}
+.num{font:15px var(--sans);color:var(--suave);margin:0 0 10px}
+.obra h2{font-size:clamp(40px,4.6vw,68px);margin-bottom:22px}
+.obra .verso{margin-bottom:20px}
+.obra .texto{color:#45403a;margin:0 0 20px}
+.obra .meta{color:var(--suave);font-size:14px;margin:0 0 6px}
+.obra .acoes{margin-top:20px}
+@media (max-width:760px){.obra{grid-template-columns:1fr}.obra:nth-child(even) .foto{order:0}.foto img{max-height:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../obras.js"></script>
+<script src="comum.js"></script>
+<script>
+const n = P.obras.length;
+$('#app').innerHTML = P.topo() + `
+<section class="capa"><p class="rot">Primeira coleção · ${n} obras</p><h1>Algo <em>novo</em></h1>${P.verso(P.col.versiculo)}<p>${esc(P.col.texto)}</p></section>
+<main id="obras">${P.obras.map((o, i) => `
+  <article class="obra">
+    <figure class="foto surge" style="margin:0"><img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></figure>
+    <div class="surge"><p class="num">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</p><h2>${esc(o.titulo)}</h2>${P.verso(o.versiculo)}<p class="texto">${esc(o.texto)}</p><p class="meta">${esc(P.meta(o))}</p>${P.status(o)}<div class="acoes">${P.interesse(o)}</div></div>
+  </article>`).join('')}</main>` + P.sobre() + P.contato();
+P.aparecer();
+</script>
+</body>
+</html>

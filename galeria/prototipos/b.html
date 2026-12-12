@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<title>Protótipo B · Parede da galeria</title>
+<style>
+body{background:radial-gradient(ellipse at 50% 0,#fdfcf9,#efebe4 75%)}
+.capa{text-align:center;padding:clamp(50px,9vw,110px) 20px 10px}
+.capa h1{font-size:clamp(64px,10vw,140px)}
+.capa h1 em{color:var(--luz)}
+.capa .verso{border:0;padding:0;max-width:26em;margin:18px auto 0;font-size:clamp(20px,2.2vw,28px)}
+.dica{color:var(--suave);font-size:14px;margin:18px 0 0}
+.parede{--cm:clamp(6.4px,1.15vw,13px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(22px,4vw,64px) clamp(18px,4vw,70px);max-width:1400px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(10px,3vw,40px) clamp(60px,8vw,110px)}
+.peca{display:grid;justify-items:center;gap:14px;background:none;border:0;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center}
+.peca .mold{--m:calc(var(--cm) * 1.2);width:calc(var(--w) * var(--cm) + 2 * var(--m));height:calc(var(--h) * var(--cm) + 2 * var(--m))}
+.etq{font-size:13px;line-height:1.35;color:var(--suave);display:grid;gap:2px}
+.etq b{font:19px/1.15 var(--serif);color:var(--tinta);font-weight:400}
+.etq .st{font-size:12px;justify-content:center}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:#f4f0ea;color:var(--tinta)}
+dialog[open]{animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.ver{min-height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(70px,8vw,90px) clamp(20px,5vw,70px) 40px}
+.ver .mold{--m:clamp(12px,2vw,26px);margin:0 auto;width:fit-content}
+.ver .mold img{width:auto;height:auto;max-width:min(100%,calc(100vw - 80px));max-height:calc(100svh - 180px)}
+.ver h2{font-size:clamp(38px,4.4vw,60px);margin-bottom:18px}
+.ver .verso{margin-bottom:18px}
+.ver .texto{color:#45403a}
+.ver .meta{color:var(--suave);font-size:14px;margin:0 0 6px}
+.fechar{position:fixed;top:16px;right:16px;z-index:1;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--linha);background:rgba(255,255,255,.8);font:inherit;cursor:pointer}
+@media (max-width:760px){.ver{grid-template-columns:1fr}.ver .mold img{max-height:58svh}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="d"><button class="fechar" onclick="d.close()">✕ Fechar</button><div class="ver" id="ver"></div></dialog>
+<script src="../obras.js"></script>
+<script src="comum.js"></script>
+<script>
+$('#app').innerHTML = P.topo() + `
+<section class="capa"><p class="rot">Primeira coleção</p><h1>Algo <em>novo</em></h1>${P.verso(P.col.versiculo)}<p class="dica">As obras estão em escala entre si. Toque numa delas para ver de perto.</p></section>
+<main class="parede" id="obras">${P.obras.map((o, i) => `
+  <button class="peca surge" data-i="${i}" style="--w:${o.largura};--h:${o.altura}" aria-label="Ver ${esc(o.titulo)}">
+    <span class="mold"><img src="${P.img(o)}" alt="" loading="lazy" decoding="async"></span>
+    <span class="etq"><b>${esc(o.titulo)}</b><span>${esc(o.versiculo?.ref || '')}</span><span>${P.medida(o)}</span>${P.status(o)}</span>
+  </button>`).join('')}</main>` + P.sobre() + P.contato();
+const d = $('#d');
+$('#obras').addEventListener('click', e => {
+  const b = e.target.closest('.peca'); if (!b) return;
+  const o = P.obras[b.dataset.i];
+  $('#ver').innerHTML = `<span class="mold"><img src="${P.original(o)}" alt="${esc(o.titulo)}"></span>
+    <div><h2>${esc(o.titulo)}</h2>${P.verso(o.versiculo)}<p class="texto">${esc(o.texto)}</p><p class="meta">${esc(P.meta(o))}</p>${P.status(o)}<p>${P.interesse(o)}</p></div>`;
+  d.showModal(); d.scrollTop = 0;
+});
+d.addEventListener('click', e => { if (e.target === d || e.target.closest('.ver') === e.target) d.close(); });
+P.aparecer();
+</script>
+</body>
+</html>

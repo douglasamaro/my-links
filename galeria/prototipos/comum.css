@@ -1,0 +1,39 @@
+:root{--parede:#fbfaf7;--tinta:#1f1d1a;--suave:#6d6760;--linha:rgba(31,29,26,.12);--luz:#eba938;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,sans-serif;--assin:"Mrs Saint Delafield","Brush Script MT",cursive}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--parede);color:var(--tinta);font:16px/1.6 var(--sans)}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(251,250,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.logo{font:34px/1 var(--assin);text-decoration:none}
+.topo nav{display:flex;gap:clamp(12px,2.5vw,28px);font-size:14px}
+.topo nav a{text-decoration:none;color:var(--suave)}
+.verso{font:italic 21px/1.3 var(--serif);margin:0;padding-left:16px;border-left:2px solid var(--luz)}
+.verso cite{display:block;font:13px/1.4 var(--sans);font-style:normal;color:var(--suave);margin-top:6px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9b2a8}
+.st.disponivel::before{background:#5aa469}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:500;border:0;cursor:pointer;font-size:15px}
+.btn.linha{background:none;color:var(--tinta);border:1px solid var(--linha)}
+.sobre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto;padding:clamp(70px,10vw,130px) clamp(20px,5vw,60px)}
+.sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.rot{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:0 0 14px}
+.frase{font:clamp(30px,3.6vw,50px)/1.12 var(--serif);margin:0 0 34px}
+.sobre h3{font-size:28px;margin-bottom:10px}
+.sobre p{max-width:36em;color:#45403a}
+.assin{font:clamp(52px,6vw,80px)/1 var(--assin);color:var(--tinta)!important;margin:20px 0 0}
+.contato{text-align:center;padding:clamp(70px,10vw,120px) 20px 50px;border-top:1px solid var(--linha)}
+.contato h2{font-size:clamp(44px,6vw,80px);margin-bottom:12px}
+.contato p{color:var(--suave)}
+.mini{font-size:13px;margin-top:60px}
+/* moldura preta simples */
+.mold{position:relative;display:block;padding:var(--m,12px);background:linear-gradient(135deg,#2b2b2b,#141414 30%,#0b0b0b 70%,#1d1d1d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.35),0 18px 34px -6px rgba(30,20,10,.32)}
+.mold img{display:block;width:100%;height:100%;object-fit:cover;outline:2px solid #050505}
+.mold::after{content:"";position:absolute;inset:var(--m,12px);box-shadow:inset 0 3px 6px rgba(0,0,0,.5),inset 0 0 2px rgba(0,0,0,.6);pointer-events:none}
+/* única transição: aparecer suave */
+.surge{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.surge.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.sobre{grid-template-columns:1fr}.topo nav a:not(:last-child){display:none}}
