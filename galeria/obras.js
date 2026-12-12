@@ -16,6 +16,11 @@ window.SITE = {
     nome: "Douglas Amaro",
     foto: "imagens/artista.jpg",
     frase: "Eu pinto porque a arte é uma expressão da criatividade que o Senhor Deus colocou dentro de cada um de nós.",
+    // biografia, em parágrafos, na seção "O pintor"
+    bio: [
+      "Nascido e criado em Tremembé, sempre cristão, cultivou desde cedo admiração pelas artes: música, pintura, escultura e todo tipo de expressão, mas inicialmente apenas como espectador. Em 2015, teve a oportunidade de experimentar a música de perto, e o glockenspiel conquistou um espaço muito grande em seu coração, assim como a música como um todo, além de alguns traumas de metrônomo.",
+      "Desenvolvedor de aplicativos por formação, pôde tocar a alma de várias pessoas por meio de sua profissão. Apesar de atuar na área de tecnologia, usa a arte como escape: a tela como respiro em meio às telas. Decidiu, então, disponibilizar isso para o mundo, para que a mesma esperança, o descanso e a paz que sente ao pintar alcancem aqueles que quiserem sentir esse traço de silêncio."
+    ],
     // a técnica, explicada no "Sobre"
     tecnica: {
       titulo: "A técnica: tinta a óleo",

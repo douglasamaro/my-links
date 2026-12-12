@@ -79,7 +79,9 @@ button{font:inherit;color:inherit}
 .sobre .foto{display:grid;place-items:center;background:var(--areia)!important}
 .sobre .foto img{width:min(100%,440px);aspect-ratio:4/5;object-fit:cover}
 .sobre .frase{display:grid;align-content:center}
-.sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 22px}
+.sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 30px}
+.bio p{margin:0 0 16px;font-size:16px;line-height:1.7;color:var(--texto);max-width:36em}
+.bio p:last-child{margin-bottom:26px}
 .assin{width:min(78%,340px);height:auto}
 /* técnica */
 .tecnica{padding:0 var(--m) clamp(56px,6vw,84px)}
@@ -193,6 +195,7 @@ ${S.colecoes.map((c, n) => { const capa = ob(c.capa || obrasDe(c)[0]?.id); retur
 <section class="sobre">
   <div class="foto"><img src="${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
   <div class="frase"><blockquote>“${fraseHTML}”</blockquote>
+    ${(P.ar.bio || []).length ? `<div class="bio">${P.ar.bio.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
     <img class="assin" src="imagens/assinatura.png" alt="Assinatura de ${esc(P.ar.nome)}" loading="lazy"></div>
 </section>
 
