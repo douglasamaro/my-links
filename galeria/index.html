@@ -44,35 +44,18 @@ button{font:inherit;color:inherit}
 .abre .sub{margin:20px 0 0;color:var(--texto);max-width:24em;font-size:16px;font-weight:500}
 .solta{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 18px 30px -16px rgba(40,25,10,.5)}
 .solta img{width:100%;height:auto}
-/* 2. grade editorial */
-.ed{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1px;background:var(--fio);border-bottom:1px solid var(--fio)}
-.cel{background:var(--papel);padding:var(--m);position:relative;min-width:0}
-.bloco{display:grid;place-items:center;padding:clamp(18px,2.4vw,30px)}
-.bloco img{max-height:340px;width:auto;height:auto;box-shadow:0 14px 24px -14px rgba(40,25,10,.55)}
-.ed-a .bloco{background:var(--pessego)}
-.leg{font-size:14px;margin:16px 0 0;color:var(--texto)}
-.leg b{font-weight:700;color:var(--tinta)}
-.ed-b{display:grid;place-items:center;align-content:center}
-.ed-b .bloco{background:var(--salvia);width:min(100%,460px)}
-.ed-b .bloco img{max-height:300px}
-.ed-c{display:grid;justify-items:center;align-content:center;text-align:center}
-.retrato{width:min(70%,220px)}
-.retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--areia)}
-.num{font-size:clamp(48px,4.6vw,68px);line-height:1;margin:18px 0 4px}
-.ed-d{grid-column:1/3;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-h2.titulo{font-size:clamp(46px,6vw,96px);line-height:.92;margin:0}
-.nota{display:flex;gap:10px;align-items:center;max-width:210px;font-size:14px;color:var(--texto);margin:0}
-.nota img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
-.ed-e{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
-.ed-e .bloco{padding:14px}.ed-e .bloco img{max-height:150px}
-.ed-e .b1{background:var(--areia)}.ed-e .b2{background:var(--rosa)}
-.ed-e .num{grid-column:1/3;margin:6px 0 0}
-.ed-e small{grid-column:1/3;margin-top:-6px;font-size:14px;color:var(--texto)}
+/* 2. coleções: cada coleção com suas telas */
+.colecao{padding:0 var(--m) clamp(56px,6vw,84px)}
+.colecao+.colecao{border-top:1px solid var(--fio);padding-top:clamp(40px,5vw,64px)}
+.col-cab{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:26px}
+.col-cab h3{margin:0;font-size:clamp(34px,3.6vw,52px);line-height:1}
+.col-cab .info-col{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--suave)}
+.col-cab .txt-col{margin:0;font-size:15px;color:var(--texto)}
 /* cabeçalho de seção */
 .cab{display:flex;align-items:baseline;gap:20px;padding:clamp(52px,6vw,84px) var(--m) 28px}
 .cab h2{font-size:clamp(44px,5.4vw,80px);line-height:.95;margin:0}
-/* 3. a coleção: cartões com a obra inteira */
-.cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:0 var(--m) clamp(56px,6vw,84px)}
+/* cartões com a obra inteira */
+.cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .cartao{display:grid;align-content:start;border:0;padding:0;text-align:left;background:none;cursor:pointer}
 .cartao .fundo{position:relative;display:block;border-radius:22px;aspect-ratio:3/4;background:var(--t)}
 .cartao .fundo img{position:absolute;left:14%;top:12%;width:72%;height:76%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(40,25,10,.35))}
@@ -88,11 +71,14 @@ h2.titulo{font-size:clamp(46px,6vw,96px);line-height:.92;margin:0}
 .sobre>div{background:var(--papel);padding:clamp(32px,5vw,64px) var(--m)}
 .sobre .foto{display:grid;place-items:center;background:var(--areia)!important}
 .sobre .foto img{width:min(100%,440px);aspect-ratio:4/5;object-fit:cover}
+.sobre .frase{display:grid;align-content:center}
 .sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 22px}
-.assin{width:min(78%,340px);height:auto;margin:0 0 48px}
-.sobre h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px;color:var(--texto)}
-.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--fio);padding-top:22px}
-.tec b{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+.assin{width:min(78%,340px);height:auto}
+/* técnica */
+.tecnica{padding:0 var(--m) clamp(56px,6vw,84px)}
+.tecnica .pre{margin:0 0 22px}
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);border-top:1px solid var(--fio);padding-top:26px}
+.tec b{display:block;font-size:19px;font-weight:700;margin-bottom:10px}
 .tec p{margin:0;font-size:15px;color:var(--texto)}
 /* 5. contato */
 .contato{text-align:center;padding:clamp(64px,8vw,110px) var(--m) 40px;border-top:1px solid var(--fio)}
@@ -124,8 +110,7 @@ dialog[open]{animation:aparece .25s ease}
 }
 @media (max-width:900px){
   .topo nav a:not(.pilula):not(:first-child){display:none}
-  .ed{grid-template-columns:1fr}
-  .ed-d{grid-column:auto;grid-template-columns:1fr}
+  .col-cab{grid-template-columns:1fr}
   .cab{flex-direction:column;align-items:flex-start;gap:6px}
   .cartoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
   .cartao .fundo{border-radius:18px}
@@ -159,23 +144,19 @@ const P = {
 <script>
 const O = P.obras, tons = ['var(--pessego)', 'var(--ceu)', 'var(--areia)', 'var(--rosa)', 'var(--salvia)'];
 const ob = id => O.find(o => o.id === id) || O[0];
-const disp = O.find(o => o.status === 'disponivel') || O[0];
-const dest = ob(S.destaque);
-const outras = O.filter(o => o !== disp && o !== dest);
 const img = o => `<img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">`;
 // telas soltas na abertura: [esquerda %, topo %, largura vw], sempre longe das laterais
 const mob = matchMedia('(max-width:900px)').matches;
 const soltas = mob
   ? [[7, 7, 25], [55, 11, 30], [8, 73, 19], [72, 75, 19], [43, 84, 15]]
   : [[5, 6, 10], [71, 7, 16], [14, 62, 10], [78, 60, 9.5], [61, 75, 8]];
-const idx = n => String(n).padStart(2, '0');
 const tecTit = ['Pigmento e óleo', 'Em camadas', 'O que fica'];
 const fraseHTML = esc(P.ar.frase).replace('criatividade', '<span class="verde">criatividade</span>');
 const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível';
 
 $('#app').innerHTML = `
 <header class="topo"><a class="logo" href="#" aria-label="${esc(P.ar.nome)}, início"><img src="imagens/assinatura-nome.png" alt="${esc(P.ar.nome)}"></a>
-  <nav><a href="#obras">Obras</a><a href="#sobre">Sobre</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>
+  <nav><a href="#colecoes">Coleções</a><a href="#pintor">O pintor</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>
 
 <section class="abre" aria-label="${esc(P.col.nome)}">
   <p class="pre">Primeira coleção</p>
@@ -184,31 +165,26 @@ $('#app').innerHTML = `
   ${O.map((o, i) => { const [x, y, w] = soltas[i % soltas.length]; return `<button class="solta" data-id="${esc(o.id)}" style="left:${x}%;top:${y}%;width:calc(min(100vw, 1360px) * ${w * (o.largura > o.altura ? 1.25 : 1) / 100})" aria-label="Abrir ${esc(o.titulo)}"><img src="${P.img(o)}" alt="" decoding="async"></button>`; }).join('')}
 </section>
 
-<section class="ed">
-  <div class="cel ed-a"><div class="bloco" data-id="${esc(disp.id)}" style="cursor:zoom-in">${img(disp)}</div>
-    <p class="leg"><b>${esc(disp.titulo)}</b> é a obra disponível agora.</p>
-    <p style="margin:14px 0 0"><button class="pilula clara" data-id="${esc(disp.id)}">Ver obra <span class="seta">↗</span></button></p></div>
-  <div class="cel ed-b"><div class="bloco" data-id="${esc(dest.id)}" style="cursor:zoom-in">${img(dest)}</div><p class="leg"><b>${esc(dest.titulo)}</b> · ${esc(dest.versiculo?.ref || '')}</p></div>
-  <div class="cel ed-c"><div class="retrato"><img src="${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
-    <p class="num d">${idx(O.length)}</p><p style="margin:0;font-size:14px;color:var(--texto)">telas sobre esperança</p></div>
-  <div class="cel ed-d"><h2 class="titulo d">Telas que <span class="verde">contam</span><br>uma história de fé</h2>
-    <p class="nota"><img src="${esc(P.ar.foto)}" alt="">Do barco na tempestade às flores no vaso.</p></div>
-  <div class="cel ed-e"><div class="bloco b1" data-id="${esc(outras[0]?.id)}" style="cursor:zoom-in">${outras[0] ? img(outras[0]) : ''}</div><div class="bloco b2" data-id="${esc((outras[2] || outras[1])?.id)}" style="cursor:zoom-in">${(outras[2] || outras[1]) ? img(outras[2] || outras[1]) : ''}</div>
-    <p class="num d">100%</p><small>óleo sobre tela, pintado à mão</small></div>
-</section>
+<div class="cab" id="colecoes"><h2 class="d">Coleções</h2></div>
+${S.colecoes.map((c, n) => { const obras = O.filter(o => o.colecao === c.id); return `
+<section class="colecao" aria-label="${esc(c.nome)}">
+  <div class="col-cab"><div><h3 class="d">${esc(c.nome)}</h3><p class="info-col">${n === 0 ? 'Primeira coleção · ' : ''}${obras.length} telas a óleo</p></div>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}</div>
+  <div class="cartoes">${obras.map(o => { const i = O.indexOf(o); return `
+    <button class="cartao" data-id="${esc(o.id)}" style="--t:${tons[i % tons.length]}"><span class="fundo">${img(o)}</span>
+      <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`; }).join('')}</div>
+</section>`; }).join('')}
 
-<div class="cab" id="obras"><h2 class="d">A coleção</h2></div>
-<section class="cartoes">${O.map((o, i) => `
-  <button class="cartao" data-id="${esc(o.id)}" style="--t:${tons[i % tons.length]}"><span class="fundo">${img(o)}</span>
-    <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`).join('')}</section>
-
-<div class="cab" id="sobre"><h2 class="d">O pintor</h2></div>
+<div class="cab" id="pintor"><h2 class="d">O pintor</h2></div>
 <section class="sobre">
   <div class="foto"><img src="${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
-  <div><blockquote>“${fraseHTML}”</blockquote>
-    <img class="assin" src="imagens/assinatura.png" alt="Assinatura de ${esc(P.ar.nome)}" loading="lazy">
-    <h3>${esc(P.ar.tecnica?.titulo || '')}</h3>
-    <div class="tec">${(P.ar.tecnica?.texto || []).map((p, i) => `<div><b>${esc(tecTit[i] || '')}</b><p>${esc(p)}</p></div>`).join('')}</div></div>
+  <div class="frase"><blockquote>“${fraseHTML}”</blockquote>
+    <img class="assin" src="imagens/assinatura.png" alt="Assinatura de ${esc(P.ar.nome)}" loading="lazy"></div>
+</section>
+
+<div class="cab" id="tecnica"><h2 class="d">Técnica</h2></div>
+<section class="tecnica">
+  <p class="pre">Tinta a óleo sobre tela</p>
+  <div class="tec">${(P.ar.tecnica?.texto || []).map((p, i) => `<div><b>${esc(tecTit[i] || '')}</b><p>${esc(p)}</p></div>`).join('')}</div>
 </section>
 
 <section class="contato" id="contato"><h2 class="d">Vamos <span class="verde">conversar</span></h2>
