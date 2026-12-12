@@ -3,26 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algo novo · cinco meditações sobre esperança</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comum.css">
-<title>Protótipo A · Catálogo editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@500&display=swap" rel="stylesheet">
 <style>
-.capa{max-width:1200px;margin:0 auto;padding:clamp(60px,12vw,150px) clamp(20px,5vw,60px) clamp(40px,7vw,90px)}
-.capa h1{font-size:clamp(76px,13vw,190px);letter-spacing:-.02em}
-.capa h1 em{color:var(--luz)}
-.capa .verso{font-size:clamp(22px,2.4vw,32px);max-width:24em;margin:26px 0 18px}
-.capa p{max-width:36em;color:#45403a}
-.obra{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1260px;margin:0 auto;padding:clamp(48px,8vw,110px) clamp(20px,5vw,60px);border-top:1px solid var(--linha)}
-.obra:nth-child(even) .foto{order:2}
-.foto img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(60,40,20,.45)}
-.num{font:15px var(--sans);color:var(--suave);margin:0 0 10px}
-.obra h2{font-size:clamp(40px,4.6vw,68px);margin-bottom:22px}
-.obra .verso{margin-bottom:20px}
-.obra .texto{color:#45403a;margin:0 0 20px}
-.obra .meta{color:var(--suave);font-size:14px;margin:0 0 6px}
-.obra .acoes{margin-top:20px}
-@media (max-width:760px){.obra{grid-template-columns:1fr}.obra:nth-child(even) .foto{order:0}.foto img{max-height:none}}
+/* Proposta A: o site é um livro devocional. Cada obra é um capítulo da jornada. */
+:root{--papel:#f6f1e7;--tinta:#2a2520;--rubrica:#a3302a;--suave:#7b7268;--fio:rgba(42,37,32,.18)}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:19px/1.65 "EB Garamond",Georgia,serif}
+a{color:inherit}
+.pagina{max-width:680px;margin:0 auto;padding:0 24px}
+.sc{font-family:"Cormorant SC",serif;letter-spacing:.14em;font-size:15px;color:var(--rubrica)}
+.orn{text-align:center;color:var(--rubrica);font-size:22px;margin:40px 0;letter-spacing:.6em}
+/* folha de rosto */
+.rosto{min-height:100svh;display:grid;place-content:center;text-align:center;padding:60px 24px}
+.rosto h1{font-weight:400;font-size:clamp(64px,12vw,120px);line-height:1;margin:18px 0 8px}
+.rosto .sub{font-style:italic;font-size:24px;margin:0}
+.rosto .autor{margin-top:50px}
+.epigrafe{font-style:italic;max-width:26em;margin:40px auto 0;color:#4a4239}
+.epigrafe cite{display:block;font-style:normal;margin-top:6px}
+/* sumário */
+.sumario{padding:80px 0}
+.sumario h2,.colofao h2{font-weight:400;text-align:center;font-size:30px;margin:0 0 30px}
+.sumario ol{list-style:none;padding:0;margin:0}
+.sumario a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:8px 0}
+.sumario .n{color:var(--rubrica);width:2.2em;font-family:"Cormorant SC",serif}
+.sumario .pontos{flex:1;border-bottom:1px dotted var(--fio);transform:translateY(-5px)}
+.sumario i{color:var(--suave)}
+/* capítulos: o fundo muda de tom ao longo da jornada, da tempestade ao florescer */
+.cap{padding:90px 0 70px;border-top:1px solid var(--fio)}
+.cap header{text-align:center;margin-bottom:40px}
+.cap h2{font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.05;margin:8px 0 0}
+.verso{font-size:clamp(26px,4.4vw,34px);line-height:1.3;font-style:italic;text-align:center;margin:0 0 8px}
+.verso::first-letter{font-style:normal;font-size:2.1em;line-height:.8;color:var(--rubrica);padding-right:4px}
+.ref{text-align:center;margin:0 0 50px}
+.prancha{margin:0 auto 18px;text-align:center}
+.prancha img{max-width:100%;max-height:78svh;width:auto;height:auto;display:block;margin:0 auto;padding:10px;background:#fffdf8;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -22px rgba(60,40,20,.45)}
+.prancha figcaption{font-style:italic;color:var(--suave);font-size:16px;margin-top:14px}
+.meditacao{margin-top:40px}
+.meditacao p:first-of-type::first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;color:var(--rubrica)}
+.status{text-align:center;margin:36px 0 0;font-size:17px}
+.status a{color:var(--rubrica)}
+/* cólofon (sobre) */
+.colofao{padding:90px 0 60px;border-top:1px solid var(--fio);text-align:center}
+.colofao img{width:180px;height:220px;object-fit:cover;border-radius:90px 90px 0 0;display:block;margin:0 auto 26px}
+.colofao blockquote{font-size:clamp(24px,4vw,30px);font-style:italic;line-height:1.3;margin:0 auto 40px;max-width:22em}
+.colofao h3{font-weight:400;font-size:24px;margin:40px 0 10px}
+.colofao p{text-align:left}
+.fim{text-align:center;padding:40px 0 80px;color:var(--suave);font-size:16px}
 </style>
 </head>
 <body>
@@ -30,15 +59,45 @@
 <script src="../obras.js"></script>
 <script src="comum.js"></script>
 <script>
-const n = P.obras.length;
-$('#app').innerHTML = P.topo() + `
-<section class="capa"><p class="rot">Primeira coleção · ${n} obras</p><h1>Algo <em>novo</em></h1>${P.verso(P.col.versiculo)}<p>${esc(P.col.texto)}</p></section>
-<main id="obras">${P.obras.map((o, i) => `
-  <article class="obra">
-    <figure class="foto surge" style="margin:0"><img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="${i ? 'lazy' : 'eager'}" decoding="async"></figure>
-    <div class="surge"><p class="num">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</p><h2>${esc(o.titulo)}</h2>${P.verso(o.versiculo)}<p class="texto">${esc(o.texto)}</p><p class="meta">${esc(P.meta(o))}</p>${P.status(o)}<div class="acoes">${P.interesse(o)}</div></div>
-  </article>`).join('')}</main>` + P.sobre() + P.contato();
-P.aparecer();
+const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+// a ordem conta a jornada: tempestade, calma, espera, entrega, florescer
+const etapas = { 'a-deriva': 'A tempestade', 'jesus-no-barco': 'A calma', 'lampada': 'A espera', 'alabastro': 'A entrega', 'alabastro-em-flor': 'O florescer' };
+const tons = ['#e7eaec', '#ecedea', '#f5eee0', '#f4ebe5', '#f7eeee'];
+const caps = P.obras;
+$('#app').innerHTML = `
+<section class="rosto">
+  <p class="sc">${esc(P.ar.nome)}</p>
+  <h1>Algo novo</h1>
+  <p class="sub">cinco meditações sobre esperança</p>
+  <p class="epigrafe">“${esc(P.col.versiculo.texto)}”<cite class="sc">${esc(P.col.versiculo.ref)}</cite></p>
+</section>
+<div class="pagina">
+  <nav class="sumario" aria-label="Sumário"><h2>Sumário</h2><ol>
+    ${caps.map((o, i) => `<li><a href="#${esc(o.id)}"><span class="n">${romanos[i]}</span><span>${esc(etapas[o.id] || o.titulo)}</span><span class="pontos"></span><i>${esc(o.titulo)}</i></a></li>`).join('')}
+    <li><a href="#colofao"><span class="n">·</span><span>Sobre o pintor</span><span class="pontos"></span><i>cólofon</i></a></li>
+  </ol></nav>
+</div>
+${caps.map((o, i) => `
+<section class="cap" id="${esc(o.id)}" style="background:${tons[i % tons.length]}">
+  <div class="pagina">
+    <header><p class="sc">Capítulo ${romanos[i]}</p><h2>${esc(etapas[o.id] || o.titulo)}</h2></header>
+    <p class="verso">${esc(o.versiculo?.texto || '')}</p>
+    <p class="ref sc">${esc(o.versiculo?.ref || '')}</p>
+    <figure class="prancha"><img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async"><figcaption>Prancha ${romanos[i]}: ${esc(o.titulo)}, ${esc(P.meta(o))}</figcaption></figure>
+    <div class="meditacao"><p>${esc(o.texto)}</p></div>
+    <p class="status">${o.status === 'disponivel' ? `Esta obra está disponível. <a href="mailto:${esc(P.ct.email)}?subject=${encodeURIComponent('Obra: ' + o.titulo)}">Escreva para saber mais</a>.` : 'Esta obra já não está disponível.'}</p>
+    <p class="orn">❧</p>
+  </div>
+</section>`).join('')}
+<section class="colofao" id="colofao"><div class="pagina">
+  <h2>Cólofon</h2>
+  <img src="../${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy">
+  <blockquote>“${esc(P.ar.frase)}”</blockquote>
+  <p class="sc" style="text-align:center">${esc(P.ar.nome)}</p>
+  <h3>${esc(P.ar.tecnica?.titulo || '')}</h3>
+  ${(P.ar.tecnica?.texto || []).map(p => `<p>${esc(p)}</p>`).join('')}
+</div></section>
+<p class="fim">Para conversar sobre as obras:<br><a href="mailto:${esc(P.ct.email)}">${esc(P.ct.email)}</a></p>`;
 </script>
 </body>
 </html>
