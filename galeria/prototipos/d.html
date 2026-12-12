@@ -25,7 +25,8 @@ button{font:inherit;color:inherit}
 .verde{color:var(--verde)}
 /* topo */
 .topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m);background:rgba(251,250,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
-.logo{font:400 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.logo{display:block;flex:none}
+.logo img{height:50px;width:auto}
 .topo nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:600}
 .topo nav a{text-decoration:none}
 .pilula{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap;border-radius:99px;padding:10px 18px;background:var(--tinta);color:var(--papel);text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer}
@@ -85,7 +86,8 @@ h2.titulo{font-size:clamp(46px,6vw,96px);line-height:.92;margin:0}
 .sobre>div{background:var(--papel);padding:clamp(32px,5vw,64px) var(--m)}
 .sobre .foto{display:grid;place-items:center;background:var(--areia)!important}
 .sobre .foto img{width:min(100%,440px);aspect-ratio:4/5;object-fit:cover}
-.sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 44px}
+.sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 22px}
+.assin{width:min(78%,340px);height:auto;margin:0 0 48px}
 .sobre h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px;color:var(--texto)}
 .tec{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--fio);padding-top:22px}
 .tec b{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
@@ -118,7 +120,7 @@ dialog[open]{animation:aparece .25s ease}
 .verso figcaption::before{content:"";width:26px;height:2px;background:var(--terra)}
 @media (max-width:420px){
   .topo nav a:first-child{display:none}
-  .logo{font-size:21px}
+  .logo img{height:42px}
 }
 @media (max-width:900px){
   .topo nav a:not(.pilula):not(:first-child){display:none}
@@ -160,7 +162,7 @@ const fraseHTML = esc(P.ar.frase).replace('criatividade', '<span class="verde">c
 const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível';
 
 $('#app').innerHTML = `
-<header class="topo"><a class="logo" href="#">${esc(P.ar.nome)}</a>
+<header class="topo"><a class="logo" href="#" aria-label="${esc(P.ar.nome)}, início"><img src="../imagens/assinatura-nome.png" alt="${esc(P.ar.nome)}"></a>
   <nav><a href="#obras">Obras</a><a href="#sobre">Sobre</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>
 
 <section class="abre" aria-label="${esc(P.col.nome)}">
@@ -192,6 +194,7 @@ $('#app').innerHTML = `
 <section class="sobre">
   <div class="foto"><img src="../${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
   <div><blockquote>“${fraseHTML}”</blockquote>
+    <img class="assin" src="../imagens/assinatura.png" alt="Assinatura de ${esc(P.ar.nome)}" loading="lazy">
     <h3>${esc(P.ar.tecnica?.titulo || '')}</h3>
     <div class="tec">${(P.ar.tecnica?.texto || []).map((p, i) => `<div><b><i>${idx(i + 1)}</i>${esc(tecTit[i] || '')}</b><p>${esc(p)}</p></div>`).join('')}</div></div>
 </section>
