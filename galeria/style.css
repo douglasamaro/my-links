@@ -221,6 +221,28 @@ footer p{margin:0}
 .sem-anim .destaque-pin,.sem-anim .processo-pin{height:auto;min-height:100vh}
 .sem-anim #etapas li{display:block;opacity:1}
 
+/* celular e tablet: rolagem nativa, nada prende a tela */
+.toque .destaque-pin{height:auto;min-height:100svh}
+.toque .sala-pin{height:auto;overflow:visible}
+.toque .intervalo{position:relative;inset:auto;min-height:72svh;padding:100px 6vw 60px}
+.toque .mancha{inset:0 0 auto;height:72svh}
+.toque .rotulo,.toque .trilho-fim{display:none}
+.toque .trilho{position:relative;inset:auto;width:auto;flex-direction:column;gap:80px;padding:60px 6vw 110px;transform:none!important}
+.toque .quadro{width:100%;margin:0;justify-items:center}
+.toque .quadro .tela{height:auto;width:min(100%,calc(64svh * var(--r)));aspect-ratio:var(--r)}
+.toque .cartela{justify-items:center;text-align:center}
+.toque .processo-pin{height:auto;padding-top:90px;padding-bottom:60px}
+.toque #etapas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toque #etapas li{display:block;opacity:1;border:1px solid var(--linha);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.toque #etapas li b{font:500 15px/1.4 var(--sans)}
+.toque #etapas li p{display:none!important}
+.toque #etapas li.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.etapa-texto{min-height:5.5em;color:#45403a;margin:18px 0 0}
+/* lupa sem webgl */
+html:not(.gl) #palco.lupa #tela-aberta{overflow:hidden;touch-action:none}
+html:not(.gl) #tela-aberta>*{transition:transform .35s}
+html:not(.gl) #palco.lupa #tela-aberta>*{transform:scale(2.6);transform-origin:var(--ox,50%) var(--oy,50%)}
+
 /* celular e telas estreitas */
 @media (max-width:900px){
   .menu a:not(.cta){display:none}

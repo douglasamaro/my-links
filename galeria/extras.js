@@ -20,8 +20,8 @@ const pp = A.plano(tp, { rev: anima ? 0 : 1, luzMin: .75 });
 // fotos reais do processo, se houver; se não, as fases pintadas
 const fases = Promise.all([0, 1, 2, 3].map(f => etapas[f]?.img ? A.carregarImg(etapas[f].img).catch(() => A.pintar(dest, 1000, f)) : A.textura(dest, 1000, f)));
 const fotoVerniz = etapas[4]?.img ? A.carregarImg(etapas[4].img).catch(() => null) : Promise.resolve(null);
-let T = null, ultimo = -1;
-if (anima) ScrollTrigger.create({
+let T = null, ultimo = -1, etapa = 0;
+if (anima && !A.toque) ScrollTrigger.create({
   trigger: '#processo', start: 'top top', end: '+=320%', pin: true, scrub: .5, refreshPriority: 5,
   onEnter: () => gsap.to(pp, { rev: 1, duration: 1.2, ease: 'power2.inOut' }),
   onUpdate: s => {
@@ -43,9 +43,31 @@ if (anima) ScrollTrigger.create({
 });
 Promise.all([fases, fotoVerniz]).then(([F, V]) => {
   F[4] = V || F[3]; T = F;
-  A.por(pp, anima ? T[0] : T[3]);
+  A.por(pp, anima ? T[etapa] || T[3] : T[3]);
   if (!anima) { pp.verniz = 1; $$('#etapas li').forEach(li => li.classList.add('on')); }
 });
+
+if (anima && A.toque) {
+  $('#etapas').insertAdjacentHTML('afterend', '<p class="etapa-texto" id="etapa-texto" aria-live="polite"></p>');
+  let auto = null;
+  const mostrar = (k, manual) => {
+    if (manual) { auto?.kill(); auto = null; }
+    $$('#etapas li').forEach((li, i) => { li.classList.toggle('on', i === k); li.setAttribute('aria-pressed', i === k); });
+    $('#etapa-texto').textContent = etapas[k]?.texto || '';
+    if (k !== etapa) { etapa = k; if (T) A.trocar(pp, T[k] || T[3], .9); }
+  };
+  $$('#etapas li').forEach((li, k) => {
+    li.tabIndex = 0; li.setAttribute('role', 'button');
+    li.addEventListener('click', () => mostrar(k, true));
+    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrar(k, true); } });
+  });
+  mostrar(0);
+  ScrollTrigger.create({ trigger: '#processo', start: 'top 55%', once: true, onEnter: () => {
+    gsap.to(pp, { rev: 1, duration: 1 });
+    auto = gsap.timeline({ delay: 1.4 });
+    [1, 2, 3, 4].forEach((k, i) => auto.call(() => mostrar(k), null, i * 1.9));
+  } });
+}
 
 /* ---------- sobre ---------- */
 const ar = S.artista || {};

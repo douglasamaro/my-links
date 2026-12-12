@@ -10,7 +10,7 @@ const plano = A.plano(tela, { camada: 1, luzMin: 1, hide: true });
 let atual = 0, aberto = false, ocupado = false, modo = 'ver', lupa = false, escondido = null, comodo = null, origem = null;
 ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-labelledby', 'f-titulo');
 
-const letras = t => [...t].map(l => `<span class="l">${esc(l)}</span>`).join('');
+const letras = t => t.split(' ').map(w => `<span class="w" style="display:inline-block;white-space:nowrap">${[...w].map(l => `<span class="l">${esc(l)}</span>`).join('')}</span>`).join(' ');
 A.linkContato = msg => {
   const c = S.contato || {};
   if (c.whatsapp) return 'https://wa.me/' + c.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
@@ -99,6 +99,7 @@ async function passar(d) {
 
 async function perto(on = !lupa) {
   lupa = on; $('#b-perto').classList.toggle('on', on); palco.classList.toggle('lupa', on);
+  if (!A.gl.ok) { dica(on ? 'Arraste o dedo sobre a tela' : ''); return; }
   gsap.to(plano, { zoom: on ? 1 : 0, duration: .45 * D });
   dica(on ? (A.mouse.toque ? 'Arraste o dedo sobre a tela' : 'Passe o cursor sobre a tela para ver a textura') : '');
   const o = lista[atual];
@@ -154,6 +155,12 @@ function fechar() {
   }
 }
 
+tela.addEventListener('pointermove', e => {
+  if (!lupa || A.gl.ok) return;
+  const r = tela.getBoundingClientRect();
+  tela.style.setProperty('--ox', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+  tela.style.setProperty('--oy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+});
 $('#fechar').addEventListener('click', fechar);
 $('#ant').addEventListener('click', () => passar(-1));
 $('#prox').addEventListener('click', () => passar(1));

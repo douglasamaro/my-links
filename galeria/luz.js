@@ -6,8 +6,10 @@
 const A = window.A = window.A || {};
 const cv = document.getElementById('gl');
 A.reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// celular e tablet: imagens normais (o desenho por WebGL atrasa em relação à rolagem nativa)
+A.toque = matchMedia('(hover: none), (pointer: coarse)').matches;
 let gl = null, gl2 = false;
-try {
+if (!A.toque) try {
   const o = { alpha: true, premultipliedAlpha: true, antialias: true };
   gl = cv.getContext('webgl2', o); gl2 = !!gl;
   if (!gl) gl = cv.getContext('webgl', o);

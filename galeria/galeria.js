@@ -6,7 +6,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const temGsap = !!(window.gsap && window.ScrollTrigger && window.Flip);
 const anima = temGsap && !A.reduz;
 if (!anima) root.classList.add('sem-anim');
-if (temGsap) gsap.registerPlugin(ScrollTrigger, Flip);
+const pinar = anima && !A.toque; // só no computador: seções que prendem a tela e rolagem suave
+if (A.toque) root.classList.add('toque');
+if (temGsap) { gsap.registerPlugin(ScrollTrigger, Flip); ScrollTrigger.config({ ignoreMobileResize: true }); }
 A.esc = esc; A.anima = anima; A.$ = $; A.$$ = $$;
 
 /* dados e formatos */
@@ -46,7 +48,7 @@ if (anima && !location.hash) scrollTo(0, 0);
 
 /* Lenis + GSAP: um só relógio para rolagem, animações e a luz */
 let lenis = null;
-if (anima && window.Lenis) {
+if (pinar && window.Lenis) {
   lenis = A.lenis = new Lenis({ lerp: .085 });
   lenis.on('scroll', e => { ScrollTrigger.update(); A.gl.velAlvo = Math.max(-1, Math.min(1, (e.velocity || 0) / 45)); });
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -92,7 +94,11 @@ const grupos = [
   ['tam', 'Tamanho (maior lado)', [['todos', 'Todos'], ['p', 'Até 70 cm'], ['m', '71 a 100 cm'], ['g', 'Acima de 100 cm']]]
 ];
 const filtro = { col: 'todas', disp: 'todas', tam: 'todos' };
-$('#filtros').innerHTML = grupos.map(([g, nome, ops]) => `<div class="grupo" role="group" aria-label="${nome}"><span>${nome}</span>${ops.map(([v, t, c], i) =>
+// só mostra um filtro se ele separa alguma coisa
+const valores = g => new Set(obras.map(o => g === 'col' ? o.colecao : g === 'disp' ? o.status : tamDe(o))).size;
+const uteis = grupos.filter(([g]) => valores(g) > 1);
+$('#filtros').hidden = !uteis.length;
+$('#filtros').innerHTML = uteis.map(([g, nome, ops]) => `<div class="grupo" role="group" aria-label="${nome}"><span>${nome}</span>${ops.map(([v, t, c], i) =>
   `<button type="button" class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${i === 0}" ${c ? `style="--c:${esc(c)}"` : ''}>${c ? '<i></i>' : ''}${esc(t)}</button>`).join('')}</div>`).join('');
 const cards = $$('#grade .card');
 const passa = c => (filtro.col === 'todas' || c.dataset.col === filtro.col) && (filtro.disp === 'todas' || c.dataset.disp === filtro.disp) && (filtro.tam === 'todos' || c.dataset.tam === filtro.tam);
@@ -143,9 +149,9 @@ function secaoNeutra(sel, cor = BRANCO) {
   ScrollTrigger.create({ trigger: sel, start: 'top 55%', end: 'bottom 45%', onToggle: s => { if (s.isActive) { A.parede(cor); A.luzCor('#eba938'); marcarNav(null); } } });
 }
 
-if (anima) {
+if (anima) A.parede(A.tomObra(dest));
+if (pinar) {
   // destaque: a câmera entra no quadro e ele se desfaz em pinceladas
-  A.parede(A.tomObra(dest));
   gsap.timeline({ scrollTrigger: { trigger: '#inicio', start: 'top top', end: '+=120%', pin: true, scrub: .6, invalidateOnRefresh: true, refreshPriority: 10,
     onToggle: s => { if (s.isActive) { A.parede(A.tomObra(dest)); marcarNav(null); A.luzCor('#eba938'); } } } })
     .to('.destaque-texto', { y: -90, opacity: 0, duration: .45, ease: 'power1.in' }, 0)
@@ -187,6 +193,28 @@ if (anima) {
     salasPos.set(sec.id, () => st.start + (T / tl.duration()) * (st.end - st.start) + 2);
   });
 
+}
+if (anima && !pinar) {
+  // celular: rolagem nativa, nada prende a tela; cada parte aparece ao entrar
+  ScrollTrigger.create({ trigger: '#inicio', start: 'top top', end: 'bottom 40%', onToggle: s => { if (s.isActive) { A.parede(A.tomObra(dest)); marcarNav(null); } } });
+  $$('.sala').forEach((sec, i) => {
+    const c = cols[i], mancha = $('.mancha', sec);
+    const pm = A.plano(mancha, { solido: A.tom(c.luz, .22), rev: 0 });
+    if (!A.gl.ok) mancha.style.background = pm.solido;
+    gsap.timeline({ scrollTrigger: { trigger: $('.intervalo', sec), start: 'top 75%', once: true } })
+      .to(pm, { rev: 1, duration: 1.1, ease: 'power1.inOut' })
+      .fromTo($$('.titulo-pintado .l', sec), { clipPath: 'inset(-30% 100% -30% -12%)' }, { clipPath: 'inset(-30% -12% -30% -12%)', duration: .5, stagger: .05, ease: 'power2.out' }, .4)
+      .fromTo($('.intervalo .sub', sec), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7 }, .8);
+    ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: s => { if (s.isActive) { A.parede(c.tom); marcarNav(c.id); A.luzCor(c.luz); } } });
+    $$('.quadro', sec).forEach(q => {
+      const p = planoDe.get($('.tela', q));
+      gsap.timeline({ scrollTrigger: { trigger: q, start: 'top 88%', once: true } })
+        .to(p, { rev: 1, duration: 1, ease: 'power2.out' })
+        .fromTo($('.cartela', q), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6 }, .3);
+    });
+  });
+}
+if (anima) {
   ['#acervo', '#processo', '#sobre', '#contato'].forEach(s => secaoNeutra(s));
   ScrollTrigger.batch('#grade .card', { start: 'top 92%', once: true,
     onEnter: b => b.forEach((c, i) => gsap.to(planoDe.get($('.tela', c)), { rev: 1, duration: 1.2, delay: i * .1, ease: 'power2.inOut' })) });
@@ -201,8 +229,12 @@ async function abertura() {
   gsap.set(topo, { opacity: 0 });
   gsap.set(sig, { left: '50%', top: '50%', xPercent: -50, yPercent: -50, clipPath: 'inset(-40% 100% -40% -10%)' });
   await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
-  gsap.timeline()
-    .to(sig, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 2.1, ease: 'power1.inOut' })
+  const tl = gsap.timeline();
+  // no celular a abertura é mais curta; e se a pessoa já tocar ou rolar, ela termina na hora
+  if (A.toque) tl.timeScale(1.5);
+  const pressa = () => tl.timeScale(6);
+  ['touchstart', 'wheel', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, pressa, { once: true, passive: true }));
+  tl.to(sig, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 2.1, ease: 'power1.inOut' })
     .to(ab, { backgroundColor: 'rgba(255,255,255,0)', duration: 1, ease: 'power1.inOut' }, '-=.15')
     .to(pd, { rev: 1, duration: 2.2, ease: 'power2.inOut' }, '<')
     .add(() => { Flip.fit(sig, logo, { duration: 1.3, ease: 'expo.inOut', scale: true }); lenis?.start(); }, '<.5')
