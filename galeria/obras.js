@@ -39,7 +39,7 @@ window.SITE = {
      luz: cor da luz da sala (detalhes e pincelada de entrada)
      tom: cor clara da parede quando você está nessa sala */
   colecoes: [
-    { id: "algo-novo", nome: "Algo novo", luz: "#eba938", tom: "#fbf2de",
+    { id: "algo-novo", nome: "Surrender", luz: "#eba938", tom: "#fbf2de",
       versiculo: { texto: "Eis que farei uma coisa nova, e, agora, sairá à luz.", ref: "Isaías 43:19" },
       texto: "Minha primeira coleção. Cinco telas sobre esperança, do barco à deriva às flores que brotam do vaso, cada uma com uma passagem bíblica." }
   ],
@@ -52,7 +52,7 @@ window.SITE = {
      versiculo: opcional: { texto: "...", ref: "Livro 1:2" } aparece junto da obra
      ano: pode ficar vazio ("") se não quiser mostrar */
   obras: [
-    /* ----- Algo novo: a primeira coleção (obras reais) -----
+    /* ----- Surrender: a primeira coleção (obras reais) -----
        CONFIRA: tamanho em cm, ano, técnica, preço e status de cada uma. */
     { id: "a-deriva", colecao: "algo-novo", titulo: "À deriva", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
@@ -66,19 +66,19 @@ window.SITE = {
       versiculo: { texto: "E ele, despertando, repreendeu o vento e disse ao mar: Cala-te, aquieta-te. E o vento se aquietou, e houve grande bonança.", ref: "Marcos 4:39" },
       texto: "A tempestade é real, e as ondas também. Mas a luz já está rompendo as nuvens, porque ele está no barco.",
       tipo: "mar", paleta: ["#9aa3a8", "#ece2a8", "#f2e7b0", "#2f6b6a", "#6b4a3a"] },
-    { id: "lampada", colecao: "algo-novo", titulo: "Que nunca falte o óleo", ano: "",
+    { id: "lampada", colecao: "algo-novo", titulo: "Lâmpada", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/lampada.jpg", link: "",
       versiculo: { texto: "Mas as prudentes levaram azeite em suas vasilhas, com as suas lâmpadas.", ref: "Mateus 25:4" },
       texto: "Dez virgens esperavam o noivo com suas lâmpadas. Só as prudentes levaram óleo de reserva, e a chama delas não se apagou na espera. Que nunca falte o óleo.",
       tipo: "abstrato", paleta: ["#4a3a33", "#c4cde0", "#e8d24a", "#6b7a1e", "#2d221d"] },
-    { id: "alabastro", colecao: "algo-novo", titulo: "Alabastro", ano: "",
+    { id: "alabastro", colecao: "algo-novo", titulo: "Vaso de Alabastro", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-vaso.jpg", link: "",
       versiculo: { texto: "E encheu-se a casa do cheiro do unguento.", ref: "João 12:3" },
-      texto: "O vaso guardava o perfume mais precioso da casa. Quebrado aos pés de Jesus, encheu tudo de aroma. Nada que é entregue a ele se perde.",
+      texto: "O vaso foi pintado de argila, e não de pedra: a preciosidade nunca esteve no alabastro, mas no perfume de nardo que ele guardava. Nós também não somos feitos de pedra, mas de barro, moldados pelas mãos do Senhor.",
       tipo: "abstrato", paleta: ["#5a2a24", "#e6c08c", "#efe1c5", "#b8b2ab", "#3e1d19"] },
-    { id: "alabastro-em-flor", colecao: "algo-novo", titulo: "Alabastro em flor", ano: "",
+    { id: "alabastro-em-flor", colecao: "algo-novo", titulo: "Flor de Nardo", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-flor.jpg", link: "",
       versiculo: { texto: "Porque eis que passou o inverno; a chuva cessou e se foi; aparecem as flores na terra.", ref: "Cantares 2:11-12" },
