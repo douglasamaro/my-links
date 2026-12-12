@@ -185,7 +185,7 @@ const inicio = () => topo + `
 ${S.colecoes.map((c, n) => { const capa = ob(c.capa || obrasDe(c)[0]?.id); return `
 <a class="capa" href="#/${slug(c)}" aria-label="Ver a coleção ${esc(c.nome)}">
   <div class="pintura"><img src="${P.img(capa)}" alt="${esc(capa.titulo)}, capa da coleção" loading="lazy" decoding="async"></div>
-  <div><h3 class="d">${esc(c.nome)}</h3><p class="info-col">${n === 0 ? 'Primeira coleção · ' : ''}${obrasDe(c).length} telas a óleo</p>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}
+  <div><h3 class="d">${esc(c.nome)}</h3><p class="info-col">${n === 0 ? 'Primeira coleção · ' : ''}${obrasDe(c).length} telas a óleo</p>
     <span class="pilula">Ver coleção <span class="seta">→</span></span></div>
 </a>`; }).join('')}
 
