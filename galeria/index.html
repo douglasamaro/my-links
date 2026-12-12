@@ -170,7 +170,7 @@ const slug = c => c.slug || c.nome.toLowerCase().normalize('NFD').replace(/[\u03
 const obrasDe = c => O.filter(o => o.colecao === c.id);
 const topo = `
 <header class="topo"><a class="logo" href="#" aria-label="${esc(P.ar.nome)}, início"><img src="imagens/assinatura-nome.png" alt="${esc(P.ar.nome)}"></a>
-  <nav><a href="#colecoes">Coleções</a><a href="#pintor">O pintor</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>`;
+  <nav><a href="#colecoes">Coleções</a><a href="#pintor">O pintor</a><a class="pilula" href="mailto:${esc(P.ct.email)}">Contato <span class="seta">↗</span></a></nav></header>`;
 const contato = `
 `;
 const inicio = () => topo + `
