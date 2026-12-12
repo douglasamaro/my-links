@@ -5,140 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surrender · Douglas Amaro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Proposta D: exposição editorial (título enorme, grade com fios, blocos de cor). Duas fontes: DM Serif Display e Manrope. */
-:root{--creme:#f3efe7;--papel:#faf8f3;--tinta:#1d1b18;--suave:#6f695f;--fio:rgba(29,27,24,.14);
-  --salvia:#a9b59b;--pessego:#f1caa5;--areia:#e5d6c0;--rosa:#ebcfc7;--ceu:#cdd7de;--terra:#c8553d;--verde:#55704a;
-  --m:clamp(20px,4vw,48px);--serif:"DM Serif Display",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+/* Proposta D: exposição editorial. Duas fontes: Anton (títulos) e Manrope (textos).
+   As pinturas aparecem sempre inteiras: nada é recortado. */
+:root{--creme:#ebe6dc;--papel:#fbfaf6;--tinta:#121110;--texto:#2a2723;--suave:#4f4a43;--fio:rgba(18,17,16,.18);
+  --salvia:#a9b59b;--pessego:#f1caa5;--areia:#e3d3bb;--rosa:#ebcfc7;--ceu:#c9d4dc;--terra:#c8553d;--verde:#4b6a40;
+  --m:clamp(20px,4vw,48px);--cond:Anton,Impact,"Arial Narrow",sans-serif;--sans:Manrope,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{color-scheme:light;scroll-behavior:smooth;overflow-x:clip}
 html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
 [id]{scroll-margin-top:70px}
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 .borda{max-width:1360px;margin:0 auto;border-left:1px solid var(--fio);border-right:1px solid var(--fio);background:var(--papel)}
+.d{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.verde{color:var(--verde)}
 /* topo */
-.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m);background:rgba(250,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
-.logo{font:400 25px/1 var(--serif);text-decoration:none;white-space:nowrap}
-.topo nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:500}
+.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m);background:rgba(251,250,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.logo{font:400 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.topo nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:600}
 .topo nav a{text-decoration:none}
-.pilula{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap;border-radius:99px;padding:10px 18px;background:var(--tinta);color:var(--papel);text-decoration:none;font-size:14px;font-weight:500;border:0;cursor:pointer}
-.pilula.clara{background:none;color:var(--tinta);border:1px solid var(--tinta)}
+.pilula{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:nowrap;border-radius:99px;padding:10px 18px;background:var(--tinta);color:var(--papel);text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer}
+.pilula.clara{background:none;color:var(--tinta);border:1.5px solid var(--tinta)}
 .seta{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--papel);color:var(--tinta);font-size:12px}
 .pilula.clara .seta{background:var(--tinta);color:var(--papel)}
-/* 1. abertura: título enorme e as telas soltas ao redor */
+/* 1. abertura */
 .abre{position:relative;height:min(100svh - 65px,900px);min-height:540px;overflow:hidden;border-bottom:1px solid var(--fio);display:grid;place-content:center;justify-items:center;text-align:center;padding:0 var(--m)}
 .abre .pre,.abre h1,.abre .sub{position:relative;z-index:2}
-.pre{margin:0 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--suave)}
-.abre h1{margin:0;font:400 clamp(64px,13vw,200px)/.9 var(--serif);letter-spacing:-.025em}
-.abre .sub{margin:18px 0 0;color:var(--suave);max-width:25em;font-size:15px}
-.solta{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 18px 30px -16px rgba(40,25,10,.45)}
+.pre{margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--texto)}
+.abre h1{margin:0;font-size:clamp(64px,15.5vw,215px);line-height:.86}
+.abre .sub{margin:20px 0 0;color:var(--texto);max-width:24em;font-size:16px;font-weight:500}
+.solta{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 18px 30px -16px rgba(40,25,10,.5)}
 .solta img{width:100%;height:auto}
-.solta .etq{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);display:flex;align-items:center;gap:7px;white-space:nowrap;background:rgba(250,248,243,.94);border-radius:99px;padding:6px 12px 6px 10px;font-size:12px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.solta .etq::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--terra)}
-.solta:hover .etq,.solta:focus-visible .etq,.solta.mostra .etq{opacity:1}
-@media (hover:none){.solta:not(.mostra) .etq{display:none}}
-/* 2. grade editorial com fios */
+/* 2. grade editorial */
 .ed{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1px;background:var(--fio);border-bottom:1px solid var(--fio)}
 .cel{background:var(--papel);padding:var(--m);position:relative;min-width:0}
 .bloco{display:grid;place-items:center;padding:clamp(18px,2.4vw,30px)}
-.bloco img{max-height:340px;width:auto;box-shadow:0 14px 24px -14px rgba(40,25,10,.5)}
-.ed-a .bloco{background:var(--pessego);margin-left:18%}
-.ed-a .moldura-fio{position:absolute;left:var(--m);top:var(--m);width:46%;aspect-ratio:1;border:1px solid var(--fio)}
-.leg{font-size:14px;margin:16px 0 0}
-.leg b{font-weight:700}
-.ed-b{display:grid;place-items:center}
+.bloco img{max-height:340px;width:auto;height:auto;box-shadow:0 14px 24px -14px rgba(40,25,10,.55)}
+.ed-a .bloco{background:var(--pessego)}
+.leg{font-size:14px;margin:16px 0 0;color:var(--texto)}
+.leg b{font-weight:700;color:var(--tinta)}
+.ed-b{display:grid;place-items:center;align-content:center}
 .ed-b .bloco{background:var(--salvia);width:min(100%,460px)}
 .ed-b .bloco img{max-height:300px}
 .ed-c{display:grid;justify-items:center;align-content:center;text-align:center}
-.retrato{position:relative;width:min(70%,220px)}
+.retrato{width:min(70%,220px)}
 .retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--areia)}
-.num{font:400 clamp(40px,4vw,58px)/1 var(--serif);margin:18px 0 2px}
-.num::before{content:"—";display:block;font-size:16px;line-height:1;margin-bottom:6px;color:var(--suave)}
+.num{font-size:clamp(48px,4.6vw,68px);line-height:1;margin:18px 0 4px}
 .ed-d{grid-column:1/3;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-h2.titulo{font:400 clamp(44px,5.6vw,84px)/.98 var(--serif);margin:0;letter-spacing:-.01em}
-h2.titulo em{color:var(--verde)}
-.nota{display:flex;gap:10px;align-items:center;max-width:200px;font-size:13px}
-.nota img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+h2.titulo{font-size:clamp(46px,6vw,96px);line-height:.92;margin:0}
+.nota{display:flex;gap:10px;align-items:center;max-width:210px;font-size:14px;color:var(--texto);margin:0}
+.nota img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .ed-e{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
 .ed-e .bloco{padding:14px}.ed-e .bloco img{max-height:150px}
 .ed-e .b1{background:var(--areia)}.ed-e .b2{background:var(--rosa)}
-.ed-e .num{grid-column:1/3;margin:6px 0 0;font-size:clamp(54px,5vw,76px);color:rgba(29,27,24,.22)}
-.ed-e .num::before{display:none}
-.ed-e small{grid-column:1/3;margin-top:-10px;font-size:13px}
-/* cabeçalho numerado de seção */
-.cab{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(48px,6vw,80px) var(--m) 26px}
-.cab .n{font:400 22px var(--serif)}.cab .n sup{font-size:11px;font-family:var(--sans)}
-.cab h2{font:400 clamp(36px,4.2vw,60px)/1 var(--serif);margin:0;text-align:center;flex:1}
-.cab a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-/* 3. cartões altos */
-.cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:0 var(--m) clamp(50px,6vw,80px)}
-.cartao{display:grid;grid-template-rows:auto 1fr;border:0;padding:0;text-align:left;background:none;cursor:pointer}
-.cartao .fundo{border-radius:26px;aspect-ratio:3/4.2;display:grid;place-items:center;padding:16%;background:var(--t)}
-.cartao .fundo img{max-height:100%;width:auto;box-shadow:0 14px 22px -12px rgba(40,25,10,.5)}
-.cartao .txt{padding:14px 6px 0;display:grid;gap:2px}
-.cartao b{font:400 23px/1.1 var(--serif)}
-.cartao span{font-size:13px;color:var(--suave)}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
-.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#b9b2a8}
-.st.disponivel::before{background:#3d9a57}
+.ed-e .num{grid-column:1/3;margin:6px 0 0}
+.ed-e small{grid-column:1/3;margin-top:-6px;font-size:14px;color:var(--texto)}
+/* cabeçalho de seção */
+.cab{display:flex;align-items:baseline;gap:20px;padding:clamp(52px,6vw,84px) var(--m) 28px}
+.cab .n{font-size:14px;font-weight:700;color:var(--texto)}
+.cab h2{font-size:clamp(44px,5.4vw,80px);line-height:.95;margin:0}
+/* 3. a coleção: cartões com a obra inteira */
+.cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:0 var(--m) clamp(56px,6vw,84px)}
+.cartao{display:grid;align-content:start;border:0;padding:0;text-align:left;background:none;cursor:pointer}
+.cartao .fundo{position:relative;display:block;border-radius:22px;aspect-ratio:3/4;background:var(--t)}
+.cartao .fundo img{position:absolute;left:14%;top:12%;width:72%;height:76%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(40,25,10,.35))}
+.cartao:hover .fundo,.cartao:focus-visible .fundo{outline:2px solid var(--tinta);outline-offset:3px}
+.cartao .txt{padding:14px 4px 0;display:grid;gap:3px}
+.cartao b{font-size:17px;font-weight:700;line-height:1.25}
+.cartao .info{font-size:13px;color:var(--suave)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--texto)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#a39b90}
+.st.disponivel::before{background:#2f8a4a}
 /* 4. sobre */
-.sobre{display:grid;grid-template-columns:.9fr 1.1fr;gap:1px;background:var(--fio)}
+.sobre{display:grid;grid-template-columns:.9fr 1.1fr;gap:1px;background:var(--fio);border-top:1px solid var(--fio)}
 .sobre>div{background:var(--papel);padding:clamp(32px,5vw,64px) var(--m)}
-.sobre .foto{position:relative;display:grid;place-items:center;background:var(--areia)!important}
+.sobre .foto{display:grid;place-items:center;background:var(--areia)!important}
 .sobre .foto img{width:min(100%,440px);aspect-ratio:4/5;object-fit:cover}
-.sobre blockquote{font:400 clamp(30px,3.4vw,50px)/1.08 var(--serif);margin:0 0 40px}
-.sobre blockquote em{color:var(--verde)}
-.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--fio);padding-top:22px}
-.tec b{display:block;font:400 22px/1.1 var(--serif);margin-bottom:8px}
-.tec b i{font:500 12px var(--sans);font-style:normal;color:var(--suave);display:block;margin-bottom:6px}
-.tec p{margin:0;font-size:14px;color:#4a453e}
+.sobre blockquote{font:600 clamp(26px,2.8vw,40px)/1.22 var(--sans);letter-spacing:-.02em;margin:0 0 44px}
+.sobre h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px;color:var(--texto)}
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--fio);padding-top:22px}
+.tec b{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+.tec b i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--suave);margin-bottom:6px}
+.tec p{margin:0;font-size:15px;color:var(--texto)}
 /* 5. contato */
-.contato{text-align:center;padding:clamp(60px,8vw,110px) var(--m) 40px;border-top:1px solid var(--fio)}
-.contato h2{margin:0 0 28px;font:400 clamp(52px,9vw,140px)/.95 var(--serif);letter-spacing:-.02em}
-.contato h2 em{color:var(--verde)}
-.rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:70px;padding-top:18px;border-top:1px solid var(--fio);font-size:13px;color:var(--suave);text-align:left}
+.contato{text-align:center;padding:clamp(64px,8vw,110px) var(--m) 40px;border-top:1px solid var(--fio)}
+.contato h2{margin:0 0 30px;font-size:clamp(60px,11vw,170px);line-height:.88}
+.rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;padding-top:18px;border-top:1px solid var(--fio);font-size:13px;color:var(--suave);text-align:left}
 /* obra aberta */
-dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--creme);overflow:auto;overscroll-behavior:contain}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--papel);overflow:auto;overscroll-behavior:contain}
 dialog[open]{animation:aparece .25s ease}
 @keyframes aparece{from{opacity:0}}
-.ver{min-height:100%;display:grid;grid-template-columns:1.2fr .8fr}
-.ver .esq{display:grid;place-items:center;padding:clamp(70px,6vw,80px) clamp(20px,4vw,60px) 30px;background:var(--t,var(--areia))}
-.mold{padding:clamp(10px,1.5vw,20px);background:linear-gradient(135deg,#2b2b2b,#141414 30%,#0b0b0b 70%,#1d1d1d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 3px 4px rgba(0,0,0,.3),0 26px 40px -14px rgba(40,25,10,.45)}
-.mold img{max-height:calc(100svh - 190px);width:auto;outline:2px solid #050505}
-.ver .dir{padding:clamp(70px,6vw,90px) clamp(22px,4vw,56px) 40px;display:grid;align-content:center;gap:14px;background:var(--papel)}
-.ver h2{font:400 clamp(44px,4.6vw,68px)/1 var(--serif);margin:0}
-.ver blockquote{margin:0;font:italic 400 22px/1.3 var(--serif);border-left:2px solid var(--terra);padding-left:16px}
-.ver cite{display:block;font:500 13px var(--sans);font-style:normal;color:var(--suave);margin-top:6px}
-.ver p{margin:0}
-.ver .meta{color:var(--suave);font-size:14px}
-.nav-obra{display:flex;gap:8px;margin-top:12px}
-.fechar{position:fixed;top:14px;right:14px;z-index:2}
+.barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--m);background:rgba(251,250,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--fio)}
+.passos{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.passos button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tinta);background:none;cursor:pointer;font-size:16px}
+.ver{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);min-height:calc(100svh - 65px)}
+.ver .esq{position:sticky;top:65px;height:calc(100svh - 65px);display:grid;place-items:center;padding:clamp(24px,3.5vw,56px);background:var(--t,var(--areia))}
+.mold{padding:clamp(10px,1.4vw,18px);background:linear-gradient(135deg,#2b2b2b,#141414 30%,#0b0b0b 70%,#1d1d1d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 3px 4px rgba(0,0,0,.3),0 26px 40px -14px rgba(40,25,10,.5)}
+.mold img{max-height:calc(100svh - 65px - 2 * clamp(24px,3.5vw,56px) - 40px);width:auto;height:auto;outline:2px solid #050505}
+.ver .dir{padding:clamp(32px,4vw,64px) var(--m);display:grid;align-content:center;gap:20px;min-width:0}
+.ver h2{font-size:clamp(46px,4.4vw,72px);line-height:.92;margin:0}
+.ver .meta{margin:-8px 0 0;color:var(--suave);font-size:14px;font-weight:500}
+.ver .historia{margin:0;font-size:16px;color:var(--texto)}
+/* versículo em destaque */
+.verso{margin:0;padding:26px 26px 22px;background:var(--creme);border-radius:18px}
+.verso .aspas{display:block;height:30px;font:400 84px/.9 var(--cond);color:var(--terra)}
+.verso blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.5 var(--sans);letter-spacing:-.01em;color:var(--tinta)}
+.verso figcaption{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--texto)}
+.verso figcaption::before{content:"";width:26px;height:2px;background:var(--terra)}
 @media (max-width:420px){
   .topo nav a:first-child{display:none}
-  .logo{font-size:22px}
+  .logo{font-size:21px}
 }
 @media (max-width:900px){
   .topo nav a:not(.pilula):not(:first-child){display:none}
   .ed{grid-template-columns:1fr}
   .ed-d{grid-column:auto;grid-template-columns:1fr}
-  .ed-a .bloco{margin-left:0}.ed-a .moldura-fio{display:none}
-  .cab{flex-wrap:wrap;gap:6px 20px}.cab h2{text-align:left;flex-basis:100%}.cab>span:last-child{display:none}
-  .cartoes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .cartao{scroll-snap-align:start}
+  .cab{flex-direction:column;align-items:flex-start;gap:6px}
+  .cartoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .cartao .fundo{border-radius:18px}
   .sobre{grid-template-columns:1fr}
   .tec{grid-template-columns:1fr}
-  .ver{grid-template-columns:1fr}
-  .mold img{max-height:60svh}
+  .ver{grid-template-columns:1fr;min-height:0}
+  .ver .esq{position:static;height:auto;padding:24px var(--m)}
+  .mold img{max-height:56svh}
+  .ver .dir{padding-top:28px;padding-bottom:48px}
 }
+@media (max-width:340px){.cartoes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="borda" id="app"></div>
-<dialog id="d"></dialog>
+<dialog id="d" aria-label="Obra"></dialog>
 <script src="../obras.js"></script>
 <script src="comum.js"></script>
 <script>
@@ -147,16 +148,16 @@ const ob = id => O.find(o => o.id === id) || O[0];
 const disp = O.find(o => o.status === 'disponivel') || O[0];
 const dest = ob(S.destaque);
 const outras = O.filter(o => o !== disp && o !== dest);
-const img = (o, cls = '') => `<img class="${cls}" src="${P.img(o)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">`;
-// posições das telas soltas na abertura: [esquerda %, topo %, largura vw] no computador e no celular
+const img = o => `<img src="${P.img(o)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">`;
+// telas soltas na abertura: [esquerda %, topo %, largura vw], sempre longe das laterais
 const mob = matchMedia('(max-width:900px)').matches;
 const soltas = mob
   ? [[7, 7, 25], [55, 11, 30], [8, 73, 19], [72, 75, 19], [43, 84, 15]]
-  : [[7, 10, 11.5], [70, 8, 16], [14, 62, 10], [78, 60, 9.5], [61, 75, 8]];
+  : [[5, 6, 10], [71, 7, 16], [14, 62, 10], [78, 60, 9.5], [61, 75, 8]];
 const idx = n => String(n).padStart(2, '0');
 const tecTit = ['Pigmento e óleo', 'Em camadas', 'O que fica'];
-// destaca uma palavra da frase do pintor
-const fraseHTML = esc(P.ar.frase).replace('criatividade', '<em>criatividade</em>');
+const fraseHTML = esc(P.ar.frase).replace('criatividade', '<span class="verde">criatividade</span>');
+const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível';
 
 $('#app').innerHTML = `
 <header class="topo"><a class="logo" href="#">${esc(P.ar.nome)}</a>
@@ -164,62 +165,68 @@ $('#app').innerHTML = `
 
 <section class="abre" aria-label="${esc(P.col.nome)}">
   <p class="pre">Primeira coleção</p>
-  <h1>${esc(P.col.nome)}</h1>
+  <h1 class="d">${esc(P.col.nome)}</h1>
   <p class="sub">A primeira coleção de ${esc(P.ar.nome)}. Cinco telas a óleo sobre esperança, cada uma com uma passagem bíblica.</p>
-  ${O.map((o, i) => { const [x, y, w] = soltas[i % soltas.length]; return `<button class="solta${o === dest ? ' mostra' : ''}" data-id="${esc(o.id)}" style="left:${x}%;top:${y}%;width:${w * (o.largura > o.altura ? 1.25 : 1)}vw" aria-label="Abrir ${esc(o.titulo)}"><img src="${P.img(o)}" alt="" decoding="async"><span class="etq">${esc(o.titulo)}</span></button>`; }).join('')}
+  ${O.map((o, i) => { const [x, y, w] = soltas[i % soltas.length]; return `<button class="solta" data-id="${esc(o.id)}" style="left:${x}%;top:${y}%;width:calc(min(100vw, 1360px) * ${w * (o.largura > o.altura ? 1.25 : 1) / 100})" aria-label="Abrir ${esc(o.titulo)}"><img src="${P.img(o)}" alt="" decoding="async"></button>`; }).join('')}
 </section>
 
 <section class="ed">
-  <div class="cel ed-a"><span class="moldura-fio"></span><div class="bloco">${img(disp)}</div>
+  <div class="cel ed-a"><div class="bloco" data-id="${esc(disp.id)}" style="cursor:zoom-in">${img(disp)}</div>
     <p class="leg"><b>${esc(disp.titulo)}</b> é a obra disponível agora.</p>
-    <p style="margin:12px 0 0"><button class="pilula clara" data-id="${esc(disp.id)}">Ver obra <span class="seta">↗</span></button></p></div>
+    <p style="margin:14px 0 0"><button class="pilula clara" data-id="${esc(disp.id)}">Ver obra <span class="seta">↗</span></button></p></div>
   <div class="cel ed-b"><div class="bloco" data-id="${esc(dest.id)}" style="cursor:zoom-in">${img(dest)}</div><p class="leg"><b>${esc(dest.titulo)}</b> · ${esc(dest.versiculo?.ref || '')}</p></div>
   <div class="cel ed-c"><div class="retrato"><img src="../${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
-    <p class="num">${idx(O.length)}</p><p style="margin:0;font-size:14px">telas sobre esperança</p></div>
-  <div class="cel ed-d"><h2 class="titulo">Telas que <em>contam</em><br>uma história de fé</h2>
+    <p class="num d">${idx(O.length)}</p><p style="margin:0;font-size:14px;color:var(--texto)">telas sobre esperança</p></div>
+  <div class="cel ed-d"><h2 class="titulo d">Telas que <span class="verde">contam</span><br>uma história de fé</h2>
     <p class="nota"><img src="../${esc(P.ar.foto)}" alt="">Do barco na tempestade às flores no vaso.</p></div>
-  <div class="cel ed-e"><div class="bloco b1" data-id="${esc(outras[0]?.id)}" style="cursor:zoom-in">${outras[0] ? img(outras[0]) : ''}</div><div class="bloco b2" data-id="${esc(outras[2]?.id || outras[1]?.id)}" style="cursor:zoom-in">${outras[2] ? img(outras[2]) : outras[1] ? img(outras[1]) : ''}</div>
-    <p class="num">100%</p><small>óleo sobre tela, pintado à mão</small></div>
+  <div class="cel ed-e"><div class="bloco b1" data-id="${esc(outras[0]?.id)}" style="cursor:zoom-in">${outras[0] ? img(outras[0]) : ''}</div><div class="bloco b2" data-id="${esc((outras[2] || outras[1])?.id)}" style="cursor:zoom-in">${(outras[2] || outras[1]) ? img(outras[2] || outras[1]) : ''}</div>
+    <p class="num d">100%</p><small>óleo sobre tela, pintado à mão</small></div>
 </section>
 
-<div class="cab" id="obras"><span class="n">01<sup>/02</sup></span><h2>A coleção</h2><span></span></div>
+<div class="cab" id="obras"><span class="n">01 / 02</span><h2 class="d">A coleção</h2></div>
 <section class="cartoes">${O.map((o, i) => `
   <button class="cartao" data-id="${esc(o.id)}" style="--t:${tons[i % tons.length]}"><span class="fundo">${img(o)}</span>
-    <span class="txt"><b>${esc(o.titulo)}</b><span>${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span>${P.status(o)}</span></button>`).join('')}</section>
+    <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`).join('')}</section>
 
-<div class="cab" id="sobre"><span class="n">02<sup>/02</sup></span><h2>O pintor</h2><span></span></div>
+<div class="cab" id="sobre"><span class="n">02 / 02</span><h2 class="d">O pintor</h2></div>
 <section class="sobre">
   <div class="foto"><img src="../${esc(P.ar.foto)}" alt="Foto de ${esc(P.ar.nome)}" loading="lazy"></div>
   <div><blockquote>“${fraseHTML}”</blockquote>
-    <h3 style="font:500 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px">${esc(P.ar.tecnica?.titulo || '')}</h3>
+    <h3>${esc(P.ar.tecnica?.titulo || '')}</h3>
     <div class="tec">${(P.ar.tecnica?.texto || []).map((p, i) => `<div><b><i>${idx(i + 1)}</i>${esc(tecTit[i] || '')}</b><p>${esc(p)}</p></div>`).join('')}</div></div>
 </section>
 
-<section class="contato" id="contato"><h2>Vamos <em>conversar</em></h2>
+<section class="contato" id="contato"><h2 class="d">Vamos <span class="verde">conversar</span></h2>
   <a class="pilula" href="mailto:${esc(P.ct.email)}">${esc(P.ct.email)} <span class="seta">↗</span></a>
   <div class="rodape"><span>${esc(P.ar.nome)} · obras originais e assinadas</span><span>${esc(P.col.nome)} · primeira coleção</span></div>
 </section>`;
 
-/* obra aberta */
+/* obra aberta: barra fixa no topo (anterior, posição, próxima, fechar); a pintura fica parada e as informações rolam */
 const d = $('#d');
 function abrir(o) {
   const i = O.indexOf(o);
-  d.innerHTML = `<button class="pilula fechar" onclick="d.close()">Fechar ✕</button>
-  <div class="ver" style="--t:${tons[i % tons.length]}"><div class="esq"><div class="mold"><img src="${P.original(o)}" alt="${esc(o.titulo)}"></div></div>
-  <div class="dir"><span class="st ${esc(o.status)}" style="margin:0">${o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível'}</span>
-    <h2>${esc(o.titulo)}</h2>${o.versiculo ? `<blockquote>“${esc(o.versiculo.texto)}”<cite>${esc(o.versiculo.ref)}</cite></blockquote>` : ''}
-    <p>${esc(o.texto)}</p><p class="meta">${esc(P.meta(o))}</p>
-    ${o.status === 'disponivel' ? P.interesse(o).replace('class="btn"', 'class="pilula" style="justify-self:start"') : ''}
-    <div class="nav-obra"><button class="pilula clara" data-ir="-1">← Anterior</button><button class="pilula clara" data-ir="1">Próxima →</button></div></div></div>`;
+  d.innerHTML = `<div class="barra"><div class="passos"><button data-ir="-1" aria-label="Obra anterior">←</button><span>${idx(i + 1)} / ${idx(O.length)}</span><button data-ir="1" aria-label="Próxima obra">→</button></div>
+    <button class="pilula" data-fechar>Fechar ✕</button></div>
+  <div class="ver" style="--t:${tons[i % tons.length]}">
+    <div class="esq"><div class="mold"><img src="${P.original(o)}" alt="${esc(o.titulo)}"></div></div>
+    <div class="dir">
+      <span class="st ${esc(o.status)}">${statusTxt(o)}</span>
+      <h2 class="d">${esc(o.titulo)}</h2>
+      <p class="meta">${esc(P.meta(o))}</p>
+      ${o.versiculo?.texto ? `<figure class="verso"><span class="aspas" aria-hidden="true">“</span><blockquote>${esc(o.versiculo.texto)}</blockquote><figcaption>${esc(o.versiculo.ref)}</figcaption></figure>` : ''}
+      <p class="historia">${esc(o.texto)}</p>
+      ${o.status === 'disponivel' ? P.interesse(o).replace('class="btn"', 'class="pilula" style="justify-self:start"') : ''}
+    </div></div>`;
   d.dataset.i = i;
   if (!d.open) d.showModal();
   d.scrollTop = 0;
 }
+const passar = n => abrir(O[(+d.dataset.i + n + O.length) % O.length]);
 d.addEventListener('click', e => {
-  const b = e.target.closest('[data-ir]');
-  if (b) abrir(O[(+d.dataset.i + +b.dataset.ir + O.length) % O.length]);
+  if (e.target.closest('[data-fechar]')) return d.close();
+  const b = e.target.closest('[data-ir]'); if (b) passar(+b.dataset.ir);
 });
-addEventListener('keydown', e => { if (!d.open) return; if (e.key === 'ArrowRight') abrir(O[(+d.dataset.i + 1) % O.length]); if (e.key === 'ArrowLeft') abrir(O[(+d.dataset.i - 1 + O.length) % O.length]); });
+addEventListener('keydown', e => { if (!d.open) return; if (e.key === 'ArrowRight') passar(1); if (e.key === 'ArrowLeft') passar(-1); });
 $('#app').addEventListener('click', e => { const t = e.target.closest('[data-id]'); if (t && t.dataset.id) abrir(ob(t.dataset.id)); });
 </script>
 </body>
