@@ -60,7 +60,7 @@ window.SITE = {
     /* ----- Surrender: a primeira coleção (obras reais) -----
        CONFIRA: tamanho em cm, ano, técnica, preço e status de cada uma. */
     { id: "a-deriva", colecao: "algo-novo", titulo: "À deriva", ano: "",
-      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
+      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: 300, status: "disponivel",
       img: "imagens/a-deriva.jpg", link: "",
       versiculo: { texto: "A qual temos como âncora da alma, segura e firme.", ref: "Hebreus 6:19" },
       texto: "Um barco sozinho, um céu em brasa e um mar escuro.",

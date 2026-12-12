@@ -107,6 +107,7 @@ dialog[open]{animation:aparece .25s ease}
 .ver .dir{padding:clamp(32px,4vw,64px) var(--m);display:grid;align-content:center;gap:20px;min-width:0}
 .ver h2{font-size:clamp(46px,4.4vw,72px);line-height:.92;margin:0}
 .ver .meta{margin:-8px 0 0;color:var(--suave);font-size:14px;font-weight:500}
+.ver .preco{margin:4px 0 -6px;font-size:28px;font-weight:700;letter-spacing:-.01em}
 .ver .historia{margin:0;font-size:16px;color:var(--texto)}
 /* versículo em destaque */
 .verso{margin:0;padding:26px 26px 22px;background:var(--creme);border-radius:18px}
@@ -166,7 +167,9 @@ const soltas = mob
   : [[5, 6, 10], [71, 7, 16], [14, 62, 10], [78, 60, 9.5], [61, 75, 8]];
 const tecTit = ['Pigmento e óleo', 'Em camadas', 'O que fica'];
 const fraseHTML = esc(P.ar.frase).replace('criatividade', '<span class="verde">criatividade</span>');
-const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível';
+// preço em número vira reais (300 → R$ 300,00); obra indisponível não mostra preço
+const preco = o => typeof o.preco === 'number' ? o.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : (o.preco || 'Sob consulta');
+const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(preco(o)) : 'Indisponível';
 
 const slug = c => c.slug || c.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const obrasDe = c => O.filter(o => o.colecao === c.id);
@@ -242,11 +245,12 @@ function abrir(o) {
   <div class="ver" style="--t:${tons[i % tons.length]}">
     <div class="esq"><div class="mold"><img src="${P.original(o)}" alt="${esc(o.titulo)}"></div></div>
     <div class="dir">
-      <span class="st ${esc(o.status)}">${statusTxt(o)}</span>
+      <span class="st ${esc(o.status)}">${o.status === 'disponivel' ? 'Disponível' : 'Indisponível'}</span>
       <h2 class="d">${esc(o.titulo)}</h2>
       <p class="meta">${esc(P.meta(o))}</p>
       ${o.versiculo?.texto ? `<figure class="verso"><span class="aspas" aria-hidden="true">“</span><blockquote>${esc(o.versiculo.texto)}</blockquote><figcaption>${esc(o.versiculo.ref)}</figcaption></figure>` : ''}
       <p class="historia">${esc(o.texto)}</p>
+      ${o.status === 'disponivel' ? `<p class="preco">${esc(preco(o))}</p>` : ''}
       ${o.status === 'disponivel' ? P.interesse(o).replace('class="btn"', 'class="pilula" style="justify-self:start"') : ''}
     </div></div>`;
   d.dataset.i = i;
