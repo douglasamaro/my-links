@@ -39,7 +39,7 @@ window.SITE = {
      luz: cor da luz da sala (detalhes e pincelada de entrada)
      tom: cor clara da parede quando você está nessa sala */
   colecoes: [
-    { id: "algo-novo", nome: "Surrender", luz: "#eba938", tom: "#fbf2de",
+    { id: "algo-novo", nome: "Surrender", capa: "jesus-no-barco", luz: "#eba938", tom: "#fbf2de",
       versiculo: { texto: "Eis que farei uma coisa nova, e, agora, sairá à luz.", ref: "Isaías 43:19" },
       texto: "Minha primeira coleção. Cinco telas sobre esperança, do barco à deriva às flores que brotam do vaso, cada uma com uma passagem bíblica." }
   ],

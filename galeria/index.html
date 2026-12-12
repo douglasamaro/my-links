@@ -44,25 +44,32 @@ button{font:inherit;color:inherit}
 .abre .sub{margin:20px 0 0;color:var(--texto);max-width:24em;font-size:16px;font-weight:500}
 .solta{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 18px 30px -16px rgba(40,25,10,.5)}
 .solta img{width:100%;height:auto}
-/* 2. coleções: cada coleção com suas telas */
-.colecao{padding:0 var(--m) clamp(56px,6vw,84px)}
-.colecao+.colecao{border-top:1px solid var(--fio);padding-top:clamp(40px,5vw,64px)}
-.col-cab{display:grid;grid-template-columns:auto minmax(0,30em);justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:26px}
-.col-cab h3{margin:0;font-size:clamp(34px,3.6vw,52px);line-height:1}
-.col-cab .info-col{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--suave)}
-.col-cab .txt-col{margin:0;font-size:15px;color:var(--texto)}
+/* 2. coleções: cada uma aparece pela capa */
+.capa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:0 var(--m) clamp(56px,6vw,84px);text-decoration:none;color:inherit}
+.capa+.capa{border-top:1px solid var(--fio);padding-top:clamp(40px,5vw,64px)}
+.capa .pintura{display:grid;place-items:center;padding:clamp(8px,2vw,24px) 0}
+.capa .pintura img{max-width:100%;max-height:480px;width:auto;height:auto;box-shadow:0 22px 36px -18px rgba(40,25,10,.55)}
+.capa h3{margin:0;font-size:clamp(52px,5.6vw,88px);line-height:.9}
+.info-col{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--suave)}
+.txt-col{margin:18px 0 0;font-size:16px;color:var(--texto);max-width:30em}
+.capa .pilula{margin-top:26px}
+.capa:hover .pilula,.capa:focus-visible .pilula{background:var(--verde)}
 /* cabeçalho de seção */
 .cab{display:flex;align-items:baseline;gap:20px;padding:clamp(52px,6vw,84px) var(--m) 28px}
 .cab h2{font-size:clamp(44px,5.4vw,80px);line-height:.95;margin:0}
-/* cartões com a obra inteira */
-.cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.cartao{display:grid;align-content:start;border:0;padding:0;text-align:left;background:none;cursor:pointer}
-.cartao .fundo{position:relative;display:block;border-radius:22px;aspect-ratio:3/4;background:var(--t)}
-.cartao .fundo img{position:absolute;left:14%;top:12%;width:72%;height:76%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(40,25,10,.35))}
-.cartao:hover .fundo,.cartao:focus-visible .fundo{outline:2px solid var(--tinta);outline-offset:3px}
-.cartao .txt{padding:14px 4px 0;display:grid;gap:3px}
-.cartao b{font-size:17px;font-weight:700;line-height:1.25}
-.cartao .info{font-size:13px;color:var(--suave)}
+/* página da coleção: só as pinturas, sem fundo */
+.pag-col{padding:clamp(20px,3vw,36px) var(--m) clamp(64px,7vw,100px)}
+.volta{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
+.pc-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28em);gap:16px 48px;align-items:end;margin:12px 0 clamp(40px,5vw,72px);padding-bottom:30px;border-bottom:1px solid var(--fio)}
+.pc-cab h1{margin:0;font-size:clamp(64px,10vw,150px);line-height:.86}
+.pc-cab .txt-col{margin:0}
+.quadros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,6vw,96px) clamp(28px,4vw,64px)}
+.quadro{display:grid;grid-template-rows:auto 1fr;gap:18px;border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.quadro .area{display:flex;align-items:flex-end;justify-content:center;height:440px}
+.quadro img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 18px 30px -16px rgba(40,25,10,.5)}
+.quadro .txt{display:grid;gap:3px;align-content:start}
+.quadro b{font-size:18px;font-weight:700;line-height:1.25}
+.quadro .info{font-size:14px;color:var(--suave)}
 .st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--texto)}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#a39b90}
 .st.disponivel::before{background:#2f8a4a}
@@ -110,10 +117,11 @@ dialog[open]{animation:aparece .25s ease}
 }
 @media (max-width:900px){
   .topo nav a:not(.pilula):not(:first-child){display:none}
-  .col-cab{grid-template-columns:1fr}
+  .capa{grid-template-columns:1fr}
+  .pc-cab{grid-template-columns:1fr}
+  .quadros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quadro .area{height:300px}
   .cab{flex-direction:column;align-items:flex-start;gap:6px}
-  .cartoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-  .cartao .fundo{border-radius:18px}
   .sobre{grid-template-columns:1fr}
   .tec{grid-template-columns:1fr}
   .ver{grid-template-columns:1fr;min-height:0}
@@ -121,7 +129,11 @@ dialog[open]{animation:aparece .25s ease}
   .mold img{max-height:56svh}
   .ver .dir{padding-top:28px;padding-bottom:48px}
 }
-@media (max-width:340px){.cartoes{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .quadros{grid-template-columns:1fr}
+  .quadro .area{height:auto}
+  .quadro img{max-height:72svh}
+}
 </style>
 </head>
 <body>
@@ -154,10 +166,14 @@ const tecTit = ['Pigmento e óleo', 'Em camadas', 'O que fica'];
 const fraseHTML = esc(P.ar.frase).replace('criatividade', '<span class="verde">criatividade</span>');
 const statusTxt = o => o.status === 'disponivel' ? 'Disponível · ' + esc(o.preco || 'Sob consulta') : 'Indisponível';
 
-$('#app').innerHTML = `
+const slug = c => c.slug || c.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const obrasDe = c => O.filter(o => o.colecao === c.id);
+const topo = `
 <header class="topo"><a class="logo" href="#" aria-label="${esc(P.ar.nome)}, início"><img src="imagens/assinatura-nome.png" alt="${esc(P.ar.nome)}"></a>
-  <nav><a href="#colecoes">Coleções</a><a href="#pintor">O pintor</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>
-
+  <nav><a href="#colecoes">Coleções</a><a href="#pintor">O pintor</a><a class="pilula" href="#contato">Contato <span class="seta">↗</span></a></nav></header>`;
+const contato = `
+`;
+const inicio = () => topo + `
 <section class="abre" aria-label="${esc(P.col.nome)}">
   <p class="pre">Primeira coleção</p>
   <h1 class="d">${esc(P.col.nome)}</h1>
@@ -166,13 +182,12 @@ $('#app').innerHTML = `
 </section>
 
 <div class="cab" id="colecoes"><h2 class="d">Coleções</h2></div>
-${S.colecoes.map((c, n) => { const obras = O.filter(o => o.colecao === c.id); return `
-<section class="colecao" aria-label="${esc(c.nome)}">
-  <div class="col-cab"><div><h3 class="d">${esc(c.nome)}</h3><p class="info-col">${n === 0 ? 'Primeira coleção · ' : ''}${obras.length} telas a óleo</p></div>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}</div>
-  <div class="cartoes">${obras.map(o => { const i = O.indexOf(o); return `
-    <button class="cartao" data-id="${esc(o.id)}" style="--t:${tons[i % tons.length]}"><span class="fundo">${img(o)}</span>
-      <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`; }).join('')}</div>
-</section>`; }).join('')}
+${S.colecoes.map((c, n) => { const capa = ob(c.capa || obrasDe(c)[0]?.id); return `
+<a class="capa" href="#/${slug(c)}" aria-label="Ver a coleção ${esc(c.nome)}">
+  <div class="pintura"><img src="${P.img(capa)}" alt="${esc(capa.titulo)}, capa da coleção" loading="lazy" decoding="async"></div>
+  <div><h3 class="d">${esc(c.nome)}</h3><p class="info-col">${n === 0 ? 'Primeira coleção · ' : ''}${obrasDe(c).length} telas a óleo</p>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}
+    <span class="pilula">Ver coleção <span class="seta">→</span></span></div>
+</a>`; }).join('')}
 
 <div class="cab" id="pintor"><h2 class="d">O pintor</h2></div>
 <section class="sobre">
@@ -187,10 +202,33 @@ ${S.colecoes.map((c, n) => { const obras = O.filter(o => o.colecao === c.id); re
   <div class="tec">${(P.ar.tecnica?.texto || []).map((p, i) => `<div><b>${esc(tecTit[i] || '')}</b><p>${esc(p)}</p></div>`).join('')}</div>
 </section>
 
-<section class="contato" id="contato"><h2 class="d">Vamos <span class="verde">conversar</span></h2>
-  <a class="pilula" href="mailto:${esc(P.ct.email)}">${esc(P.ct.email)} <span class="seta">↗</span></a>
-  <div class="rodape"><span>${esc(P.ar.nome)} · obras originais e assinadas</span><span>${esc(P.col.nome)} · primeira coleção</span></div>
-</section>`;
+` + contato;
+const paginaColecao = c => topo + `
+<section class="pag-col" aria-label="Coleção ${esc(c.nome)}">
+  <a class="volta" href="#colecoes">← Coleções</a>
+  <div class="pc-cab"><div><p class="pre">${S.colecoes.indexOf(c) === 0 ? 'Primeira coleção' : 'Coleção'}</p><h1 class="d">${esc(c.nome)}</h1></div>${c.texto ? `<p class="txt-col">${esc(c.texto)}</p>` : ''}</div>
+  <div class="quadros">${obrasDe(c).map(o => `
+    <button class="quadro" data-id="${esc(o.id)}"><span class="area">${img(o)}</span>
+      <span class="txt"><b>${esc(o.titulo)}</b><span class="info">${esc(o.versiculo?.ref || '')} · ${esc(P.medida(o))}</span><span class="st ${esc(o.status)}">${statusTxt(o)}</span></span></button>`).join('')}</div>
+</section>` + contato;
+// #/nome-da-coleção abre a página da coleção; o resto é a página inicial (o botão voltar funciona)
+function rota() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const c = h.startsWith('/') && S.colecoes.find(c => slug(c) === h.slice(1));
+  if (c) {
+    $('#app').innerHTML = paginaColecao(c);
+    document.title = `${c.nome} · ${P.ar.nome}`;
+    scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  const voltou = !$('#app .abre');
+  if (voltou) { $('#app').innerHTML = inicio(); document.title = `${P.col.nome} · ${P.ar.nome}`; }
+  const alvo = h && document.getElementById(h);
+  if (alvo) alvo.scrollIntoView({ behavior: voltou ? 'instant' : 'smooth' });
+  else if (voltou) scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', rota);
+rota();
 
 /* obra aberta: barra fixa no topo (anterior, posição, próxima, fechar); a pintura fica parada e as informações rolam */
 const d = $('#d');
