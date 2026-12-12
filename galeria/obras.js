@@ -41,7 +41,7 @@ window.SITE = {
   colecoes: [
     { id: "algo-novo", nome: "Surrender", capa: "jesus-no-barco", luz: "#eba938", tom: "#fbf2de",
       versiculo: { texto: "Eis que farei uma coisa nova, e, agora, sairá à luz.", ref: "Isaías 43:19" },
-      texto: "Minha primeira coleção. Cinco telas sobre esperança, do barco à deriva às flores que brotam do vaso, cada uma com uma passagem bíblica." }
+      texto: "A minha primeira coleção não foi algo pensado, com identidade bem estabelecida ou traços bem definidos. Foram apenas eu, um pincel e uma tela, tentando expressar aquilo que estava dentro de mim, e cada obra reflete isso: eu estava rendido, ouvindo a voz do Senhor e descansando em cada uma das telas." }
   ],
 
   /* status: "disponivel" | "reservada" | "vendida"
@@ -58,31 +58,31 @@ window.SITE = {
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
       img: "imagens/a-deriva.jpg", link: "",
       versiculo: { texto: "A qual temos como âncora da alma, segura e firme.", ref: "Hebreus 6:19" },
-      texto: "Um barco sozinho, um céu em brasa e um mar escuro. Mesmo à deriva, quem tem esperança tem onde se firmar.",
+      texto: "Um barco sozinho, um céu em brasa e um mar escuro.",
       tipo: "mar", paleta: ["#c98a52", "#f0c49a", "#f3c35b", "#2f4f7a", "#d2552e"] },
     { id: "jesus-no-barco", colecao: "algo-novo", titulo: "Jesus no barco", ano: "",
       largura: 30, altura: 20, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/jesus-no-barco.jpg", link: "",
       versiculo: { texto: "E ele, despertando, repreendeu o vento e disse ao mar: Cala-te, aquieta-te. E o vento se aquietou, e houve grande bonança.", ref: "Marcos 4:39" },
-      texto: "A tempestade é real, e as ondas também. Mas a luz já está rompendo as nuvens, porque ele está no barco.",
+      texto: "Numa tempestade, é inevitável olharmos para os raios que cortam o céu, os ventos que atravessam as velas ou a violência do mar. Mas Jesus nos convida a entregar o controle a Ele, pois, sem Ele, até numa calmaria um barco pode naufragar.",
       tipo: "mar", paleta: ["#9aa3a8", "#ece2a8", "#f2e7b0", "#2f6b6a", "#6b4a3a"] },
     { id: "lampada", colecao: "algo-novo", titulo: "Lâmpada", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/lampada.jpg", link: "",
       versiculo: { texto: "Mas as prudentes levaram azeite em suas vasilhas, com as suas lâmpadas.", ref: "Mateus 25:4" },
-      texto: "Dez virgens esperavam o noivo com suas lâmpadas. Só as prudentes levaram óleo de reserva, e a chama delas não se apagou na espera. Que nunca falte o óleo.",
+      texto: "A lâmpada acesa com óleo transbordando é um convite a nos lembrarmos de que sempre há mais: há mais para conhecer da Palavra, há mais para aprofundar no relacionamento com Deus, há mais para viver. O relacionamento com Jesus não é uma meta que batemos e deixamos de lado. À medida que fazemos brilhar a chama que há em nós, precisamos estar sempre abastecidos de óleo, pois a chama que hoje queima, amanhã, sem óleo, se apaga.",
       tipo: "abstrato", paleta: ["#4a3a33", "#c4cde0", "#e8d24a", "#6b7a1e", "#2d221d"] },
     { id: "alabastro", colecao: "algo-novo", titulo: "Vaso de Alabastro", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-vaso.jpg", link: "",
       versiculo: { texto: "E encheu-se a casa do cheiro do unguento.", ref: "João 12:3" },
-      texto: "O vaso foi pintado de argila, e não de pedra: a preciosidade nunca esteve no alabastro, mas no perfume de nardo que ele guardava. Nós também não somos feitos de pedra, mas de barro, moldados pelas mãos do Senhor.",
+      texto: "É curioso um vaso de alabastro feito de barro, sendo que o alabastro é pedra. Mas o Senhor trocou o nosso coração de pedra por um de carne. O valor do alabastro é alto, mas o valor de ser moldado constantemente pelas mãos do Oleiro é imensurável. Nosso valor não está apenas no que carregamos, mas nas mãos que nos formaram do pó da terra.",
       tipo: "abstrato", paleta: ["#5a2a24", "#e6c08c", "#efe1c5", "#b8b2ab", "#3e1d19"] },
     { id: "alabastro-em-flor", colecao: "algo-novo", titulo: "Flor de Nardo", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-flor.jpg", link: "",
       versiculo: { texto: "Porque eis que passou o inverno; a chuva cessou e se foi; aparecem as flores na terra.", ref: "Cantares 2:11-12" },
-      texto: "Do mesmo vaso, agora, brotam flores. Depois do inverno, sempre vem algo novo.",
+      texto: "A flor que ainda não brotou, a promessa que ainda não se cumpriu, a resposta que ainda não chegou. O perfume que esse botão vai produzir, por mais valioso que seja, não está imune ao processo do tempo: ele não tem o poder de acelerar nem de atrasar o curso natural da sua vida.",
       tipo: "flor", paleta: ["#4a2622", "#efc7c8", "#d9a35c", "#3d9a4a", "#c9c4bc"] }
   ],
 
