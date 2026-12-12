@@ -28,7 +28,7 @@ img{display:block}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 #gl.alto{z-index:21}
 main,footer{position:relative;z-index:1}
-#luz-parede{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;
+#luz-parede{position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:multiply;
   background:radial-gradient(circle 460px at var(--mx,70%) var(--my,30%),rgba(255,206,140,.22),rgba(255,206,140,0) 70%)}
 
 /* a tela: no modo webgl ela vira só a "caixa" com sombra; a pintura é desenhada por trás */

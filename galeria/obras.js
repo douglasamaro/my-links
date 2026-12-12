@@ -139,6 +139,6 @@ window.SITE = {
     { nome: "Esboço", img: "", texto: "Com carvão, desenho só o essencial: onde fica o horizonte, de onde vem a luz, onde o olho vai descansar." },
     { nome: "Camadas", img: "", texto: "As primeiras massas de cor entram largas e ralas. Cada camada precisa secar antes da próxima. Às vezes são semanas." },
     { nome: "Detalhes", img: "", texto: "Pincéis menores, tinta mais grossa. É aqui que a tela ganha textura, relevo e brilho." },
-    { nome: "Verniz", img: "", texto: "Meses depois, o verniz protege a pintura e devolve a profundidade das cores. Passe a luz e veja o brilho." }
+    { nome: "Verniz", img: "", texto: "Meses depois, o verniz protege a pintura e devolve a profundidade das cores." }
   ]
 };

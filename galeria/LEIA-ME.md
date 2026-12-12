@@ -8,7 +8,7 @@ Os outros arquivos:
 - `index.html`: a página
 - `style.css`: o visual (claro, Instrument Serif)
 - `pintura.js`: pinta as imagens provisórias enquanto não há fotos
-- `luz.js`: a luz rasante, as transições em pincelada e a lupa (WebGL)
+- `luz.js`: as transições em pincelada e a lupa (WebGL)
 - `comodo.js`: a sala e o quarto ilustrados do "Na parede"
 - `galeria.js`: abertura, destaque, salas por coleção e acervo
 - `obra.js`: a obra aberta
@@ -20,7 +20,7 @@ Os outros arquivos:
 2. Salve em `imagens/` (ex.: `imagens/primeira-luz.jpg`, uns 2400 px no lado maior).
 3. Em `obras.js`, preencha `img: "imagens/primeira-luz.jpg"`.
 
-A luz rasante funciona com as fotos reais também: o relevo vem da própria imagem.
+As fotos aparecem exatamente como você salvou, sem filtro.
 Se a foto saiu deitada, gire antes de salvar.
 
 ## Versículos

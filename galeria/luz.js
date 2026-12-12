@@ -16,7 +16,7 @@ try {
 const planos = A.planos = [];
 const luz = A.luz = { x: innerWidth * .72, y: innerHeight * .3 };
 const mouse = A.mouse = { x: luz.x, y: luz.y, t: -1e9, toque: false };
-A.gl = { ok: false, fundo: 1, vel: 0, velAlvo: 0, sol: true };
+A.gl = { ok: false, fundo: 1, vel: 0, velAlvo: 0, sol: true, relevo: false }; // relevo: efeito de luz sobre as obras (desligado: as fotos aparecem fiéis)
 const parede = document.getElementById('luz-parede');
 
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); mouse.toque = e.pointerType === 'touch'; }, { passive: true });
@@ -53,7 +53,7 @@ void main(){
     vec2 e=vec2(1.4/S.x,1.4/S.y)/(1.+zoom*2.5*lz);
     float hx=lu(col(u+vec2(e.x,0.),m))-lu(col(u-vec2(e.x,0.),m));
     float hy=lu(col(u+vec2(0.,e.y),m))-lu(col(u-vec2(0.,e.y),m));
-    vec2 gr=vec2(hx,hy)*(3.2+lz*4.);gr/=1.+length(gr)*2.2;
+    vec2 gr=vec2(hx,hy)*3.2;gr/=1.+length(gr)*2.2;
     vec3 N=normalize(vec3(-gr,1.));
     vec3 L=normalize(vec3(M-px,min(S.x,S.y)*.35));
     float dif=dot(N,L)-L.z;
@@ -175,8 +175,8 @@ A.render = () => {
     gl.uniform2f(U.S, r.width, r.height);
     gl.uniform2f(U.M, (lx - r.left), (ly - r.top));
     gl.uniform1f(U.ka, p.ka); gl.uniform1f(U.kb, p.kb); gl.uniform1f(U.mx, p.mx);
-    gl.uniform1f(U.rev, p.rev); gl.uniform1f(U.sai, p.sai); gl.uniform1f(U.luz, p.luz);
-    gl.uniform1f(U.zoom, p.zoom); gl.uniform1f(U.verniz, p.verniz); gl.uniform1f(U.seed, p.seed);
+    gl.uniform1f(U.rev, p.rev); gl.uniform1f(U.sai, p.sai); gl.uniform1f(U.luz, A.gl.relevo ? p.luz : 0);
+    gl.uniform1f(U.zoom, p.zoom); gl.uniform1f(U.verniz, A.gl.relevo ? p.verniz : 0); gl.uniform1f(U.seed, p.seed);
     gl.uniform1f(U.alfa, a); gl.uniform1f(U.solido, solido ? 1 : 0);
     if (solido) { const c = A.hex(p.solido); gl.uniform3f(U.cor, c[0] / 255, c[1] / 255, c[2] / 255); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.tex || null);
