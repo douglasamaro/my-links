@@ -72,11 +72,10 @@ if (anima && A.toque) {
 /* ---------- sobre ---------- */
 const ar = S.artista || {};
 $('#frase').textContent = ar.frase || '';
-$('#historia').innerHTML = (ar.historia || []).map(p => `<p>${esc(p)}</p>`).join('');
-const blob = 'M8 30C4 12 26 2 42 8C60 14 70 26 62 40C54 54 30 56 18 48C10 43 10 36 8 30Z';
-$('#pigmentos').innerHTML = (ar.pigmentos || []).map(([n, c], i) => `<li><svg viewBox="0 0 72 56" aria-hidden="true">
-  <path d="${blob}" fill="${esc(c)}" stroke="rgba(0,0,0,.08)" transform="rotate(${i * 47 % 40 - 20} 36 28)"/>
-  <ellipse cx="${30 + i % 3 * 4}" cy="20" rx="10" ry="4" fill="#fff" opacity=".55" transform="rotate(-18 36 28)"/></svg>${esc(n)}</li>`).join('');
+const tc = ar.tecnica || {};
+$('#tecnica-titulo').textContent = tc.titulo || '';
+$('#tecnica-titulo').hidden = !tc.titulo;
+$('#tecnica').innerHTML = (tc.texto || []).map(p => `<p>${esc(p)}</p>`).join('');
 const tf = $('#tela-foto');
 tf.setAttribute('role', 'img'); tf.setAttribute('aria-label', ar.foto ? `Foto de ${ar.nome || 'artista'}` : 'Espaço para a foto do artista');
 const pf = A.plano(tf, { rev: anima ? 0 : 1, luzMin: .6 });

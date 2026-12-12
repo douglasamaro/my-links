@@ -17,7 +17,7 @@ const colDe = id => cols.find(c => c.id === id) || cols[0];
 const obras = cols.flatMap(c => S.obras.filter(o => o.colecao === c.id)).concat(S.obras.filter(o => !cols.some(c => c.id === o.colecao)));
 A.colDe = colDe; A.obras = obras; A.obra = id => obras.find(o => o.id === id);
 A.preco = o => typeof o.preco === 'number' ? 'R$ ' + o.preco.toLocaleString('pt-BR') : (o.preco || 'Sob consulta');
-A.statusTxt = o => ({ disponivel: 'Disponível', reservada: 'Reservada', vendida: 'Vendida' }[o.status] || '');
+A.statusTxt = o => ({ disponivel: 'Disponível', reservada: 'Reservada', vendida: 'Vendida', indisponivel: 'Indisponível' }[o.status] || '');
 A.linhaStatus = o => o.status === 'disponivel' ? `Disponível · ${A.preco(o)}` : A.statusTxt(o);
 A.medida = o => `${o.largura} × ${o.altura} cm`;
 A.ano = o => o.ano ? ` · ${o.ano}` : '';
@@ -90,7 +90,7 @@ $('#grade').innerHTML = obras.map(o => `<article class="card" data-col="${esc(o.
 $$('#grade .tela').forEach(el => ligar(el, { luzMin: .3 }));
 const grupos = [
   ['col', 'Coleção', [['todas', 'Todas'], ...cols.map(c => [c.id, c.nome, c.luz])]],
-  ['disp', 'Disponibilidade', [['todas', 'Todas'], ['disponivel', 'Disponíveis'], ['reservada', 'Reservadas'], ['vendida', 'Vendidas']]],
+  ['disp', 'Disponibilidade', [['todas', 'Todas'], ['disponivel', 'Disponíveis'], ['reservada', 'Reservadas'], ['vendida', 'Vendidas'], ['indisponivel', 'Indisponíveis']]],
   ['tam', 'Tamanho (maior lado)', [['todos', 'Todos'], ['p', 'Até 70 cm'], ['m', '71 a 100 cm'], ['g', 'Acima de 100 cm']]]
 ];
 const filtro = { col: 'todas', disp: 'todas', tam: 'todos' };
@@ -98,7 +98,7 @@ const filtro = { col: 'todas', disp: 'todas', tam: 'todos' };
 const valores = g => new Set(obras.map(o => g === 'col' ? o.colecao : g === 'disp' ? o.status : tamDe(o))).size;
 const uteis = grupos.filter(([g]) => valores(g) > 1);
 $('#filtros').hidden = !uteis.length;
-$('#filtros').innerHTML = uteis.map(([g, nome, ops]) => `<div class="grupo" role="group" aria-label="${nome}"><span>${nome}</span>${ops.map(([v, t, c], i) =>
+$('#filtros').innerHTML = uteis.map(([g, nome, ops]) => `<div class="grupo" role="group" aria-label="${nome}"><span>${nome}</span>${ops.filter(([v], i) => !i || g !== 'disp' || obras.some(o => o.status === v)).map(([v, t, c], i) =>
   `<button type="button" class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${i === 0}" ${c ? `style="--c:${esc(c)}"` : ''}>${c ? '<i></i>' : ''}${esc(t)}</button>`).join('')}</div>`).join('');
 const cards = $$('#grade .card');
 const passa = c => (filtro.col === 'todas' || c.dataset.col === filtro.col) && (filtro.disp === 'todas' || c.dataset.disp === filtro.disp) && (filtro.tam === 'todos' || c.dataset.tam === filtro.tam);

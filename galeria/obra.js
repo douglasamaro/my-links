@@ -40,7 +40,7 @@ function preencher(o) {
   if (o.versiculo?.texto) fv.innerHTML = `“${esc(o.versiculo.texto)}”<cite>${esc(o.versiculo.ref || '')}</cite>`;
   $('#f-preco').textContent = A.linhaStatus(o);
   $('#f-texto').textContent = o.texto || '';
-  const vendida = o.status === 'vendida';
+  const vendida = o.status === 'vendida' || o.status === 'indisponivel';
   const bi = $('#b-interesse');
   bi.hidden = vendida;
   bi.href = A.linkContato(`Olá! Tenho interesse na obra "${o.titulo}" (${A.medida(o)}${A.ano(o)}). Ela ainda está disponível?`);
@@ -58,6 +58,7 @@ A.abrir = (id, src) => {
   aberto = ocupado = true; atual = i; origem = src; modo = 'ver';
   A.lenis?.stop(); document.documentElement.style.overflow = 'hidden';
   palco.hidden = ui.hidden = false; cv.classList.add('alto');
+  $('#ficha').scrollTop = 0;
   preencher(o);
   $('#f-titulo').innerHTML = letras(o.titulo);
   plano.hide = false; plano.mx = 0; plano.tex2 = null; plano.zoom = 0; plano.sai = 0; plano.luzFixa = null;
@@ -70,7 +71,7 @@ A.abrir = (id, src) => {
     .to(A.gl, { fundo: 0, duration: .7 * D }, 0)
     .fromTo(tela, { x: r0.left, y: r0.top, scaleX: r0.width / b.w, scaleY: r0.height / b.h },
       { x: b.x, y: b.y, scaleX: 1, scaleY: 1, duration: 1.15 * D, ease: 'expo.inOut' }, 0)
-    .fromTo(['.fechar', '.ficha > *', '.passos'], { opacity: 0, y: 26 }, { opacity: 1, y: 0, stagger: .05 * D, duration: .7 * D, ease: 'power3.out' }, .55 * D);
+    .fromTo(['#fechar', '.folha > *', '.passos'], { opacity: 0, y: 26 }, { opacity: 1, y: 0, stagger: .05 * D, duration: .7 * D, ease: 'power3.out' }, .55 * D);
 };
 
 async function passar(d) {
@@ -134,7 +135,7 @@ function fechar() {
   const pa = alvo && A.planoDe.get(alvo);
   if (escondido && escondido !== pa) escondido.hide = false;
   const tl = gsap.timeline({ onComplete: fim });
-  tl.to(['.fechar', '.ficha', '.passos'], { opacity: 0, duration: .3 * D }, 0);
+  tl.to(['#fechar', '.ficha', '.passos'], { opacity: 0, duration: .3 * D }, 0);
   if (alvo && pa) {
     pa.hide = true;
     const r = alvo.getBoundingClientRect();
@@ -147,13 +148,66 @@ function fechar() {
     palco.hidden = ui.hidden = true; cv.classList.remove('alto');
     plano.hide = true; plano.sai = 0; plano.zoom = 0;
     gsap.set(tela, { clearProps: 'transform' });
-    gsap.set(['.fechar', '.ficha', '.passos'], { clearProps: 'opacity,transform' });
+    gsap.set(['#fechar', '.ficha', '.passos'], { clearProps: 'opacity,transform' });
     document.documentElement.style.overflow = '';
     A.lenis?.start();
     aberto = ocupado = false;
     (alvo || origem)?.focus?.({ preventScroll: true });
   }
 }
+
+/* tela cheia: a pintura sai da ficha e vai para a parede numa moldura preta */
+const cheia = $('#tela-cheia'), mold = $('#moldura'), vista = $('#vista');
+let naCheia = false;
+function medidaCheia(o) {
+  const W = innerWidth, H = innerHeight, pad = W < 900 ? 22 : Math.max(36, H * .07);
+  const m = Math.round(Math.min(Math.max(Math.min(W, H) * .035, 12), 34));
+  const r = o.largura / o.altura;
+  let w = W - 2 * pad - 2 * m, h = w / r;
+  if (h > H - 2 * pad - 2 * m) { h = H - 2 * pad - 2 * m; w = h * r; }
+  return { m, w, h, x: (W - w) / 2 - m, y: (H - h) / 2 - m };
+}
+async function abrirCheia() {
+  if (!aberto || ocupado || naCheia || modo !== 'ver' || lupa) return;
+  naCheia = true;
+  const o = lista[atual];
+  vista.innerHTML = '';
+  if (o.img) { const im = new Image(); im.src = o.img; im.alt = o.titulo; im.decoding = 'async'; vista.append(im); }
+  else { const s = await A.textura(o, 2400); const c = document.createElement('canvas'); c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); vista.append(c); }
+  const f = medidaCheia(o), r0 = tela.getBoundingClientRect();
+  mold.style.setProperty('--m', f.m + 'px');
+  gsap.set(mold, { width: f.w, height: f.h });
+  cheia.hidden = false;
+  cheia.requestFullscreen?.().catch(() => {});
+  const k = r0.width / f.w;
+  gsap.timeline()
+    .fromTo(cheia, { backgroundColor: 'rgba(0,0,0,0)', opacity: 0 }, { opacity: 1, duration: .45 * D }, 0)
+    .fromTo(mold, { x: r0.left - f.m * k, y: r0.top - f.m * k, scale: k }, { x: f.x, y: f.y, scale: 1, duration: .9 * D, ease: 'expo.inOut' }, 0)
+    .fromTo('#fechar-cheia', { opacity: 0 }, { opacity: 1, duration: .4 * D }, .5 * D);
+  $('#fechar-cheia').focus({ preventScroll: true });
+}
+function fecharCheia() {
+  if (!naCheia) return;
+  naCheia = false;
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  const f = medidaCheia(lista[atual]), r0 = tela.getBoundingClientRect(), k = r0.width / f.w;
+  gsap.timeline({ onComplete: () => { cheia.hidden = true; vista.innerHTML = ''; tela.focus?.({ preventScroll: true }); } })
+    .to(mold, { x: r0.left - f.m * k, y: r0.top - f.m * k, scale: k, duration: .7 * D, ease: 'expo.inOut' }, 0)
+    .to(cheia, { opacity: 0, duration: .45 * D }, .3 * D);
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && naCheia) fecharCheia(); });
+cheia.addEventListener('click', fecharCheia);
+addEventListener('resize', () => {
+  if (!naCheia) return;
+  const f = medidaCheia(lista[atual]);
+  mold.style.setProperty('--m', f.m + 'px');
+  gsap.set(mold, { x: f.x, y: f.y, width: f.w, height: f.h, scale: 1 });
+});
+// bottom sheet: tocar no puxador abre ou recolhe a folha
+$('#puxador').addEventListener('click', () => {
+  const fi = $('#ficha'), topo = $('.folha').offsetTop;
+  fi.scrollTo({ top: fi.scrollTop < topo - 4 ? topo : 0, behavior: A.reduz ? 'auto' : 'smooth' });
+});
 
 tela.addEventListener('pointermove', e => {
   if (!lupa || A.gl.ok) return;
@@ -174,15 +228,22 @@ $$('[data-comodo]').forEach(b => b.addEventListener('click', () => {
   legendaParede(lista[atual]);
 }));
 addEventListener('keydown', e => {
+  if (naCheia) { if (e.key === 'Escape') fecharCheia(); return; }
   if (!aberto) return;
   if (e.key === 'Escape') { if (modo === 'parede') parede(false); else if (lupa) perto(false); else fechar(); }
   else if (e.key === 'ArrowRight') passar(1);
   else if (e.key === 'ArrowLeft') passar(-1);
 });
 // deslizar o dedo para trocar de obra
-let x0 = null;
-palco.addEventListener('pointerdown', e => { x0 = lupa ? null : e.clientX; });
-palco.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 60) passar(dx < 0 ? 1 : -1); });
+let x0 = null, y0 = 0;
+palco.addEventListener('pointerdown', e => { x0 = lupa ? null : e.clientX; y0 = e.clientY; });
+palco.addEventListener('pointerup', e => {
+  if (x0 == null) return;
+  const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+  if (Math.abs(dx) > 60) passar(dx < 0 ? 1 : -1);
+  // um toque (sem arrastar) na pintura abre a tela cheia
+  else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && e.target.closest('#tela-aberta')) abrirCheia();
+});
 addEventListener('resize', () => {
   if (!aberto) return;
   if (comodo) { comodo.ajustar(); if (modo === 'parede') plano.luzFixa = comodo.janela(); }

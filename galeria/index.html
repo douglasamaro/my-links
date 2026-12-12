@@ -80,11 +80,9 @@
   <section id="sobre" class="secao sobre">
     <div class="sobre-foto"><div class="tela" id="tela-foto"></div></div>
     <div class="sobre-texto">
-      <p class="nota">Texto provisório. Ele muda quando você me mandar o seu.</p>
       <blockquote id="frase"></blockquote>
-      <div id="historia"></div>
-      <h3>Minha paleta</h3>
-      <ul class="pigmentos" id="pigmentos"></ul>
+      <h3 id="tecnica-titulo"></h3>
+      <div id="tecnica"></div>
       <div class="assin assin-sobre"><span>Douglas Amaro</span></div>
     </div>
   </section>
@@ -108,7 +106,8 @@
 </div>
 <div id="palco-ui" hidden>
   <button class="fechar" id="fechar" aria-label="Fechar">Fechar</button>
-  <div class="ficha" id="ficha">
+  <div class="ficha" id="ficha"><div class="folha">
+    <button class="puxador" id="puxador" type="button" aria-label="Expandir detalhes"></button>
     <p class="ficha-col" id="f-col"></p>
     <h2 class="ficha-titulo" id="f-titulo"></h2>
     <blockquote class="verso ficha-verso" id="f-verso" hidden></blockquote>
@@ -124,7 +123,7 @@
       <a id="b-comprar" class="btn" target="_blank" rel="noopener" hidden>Comprar agora</a>
     </div>
     <p class="ficha-contato" id="f-contato"></p>
-  </div>
+  </div></div>
   <div class="passos">
     <button id="ant" aria-label="Obra anterior">←</button>
     <span id="contador"></span>
@@ -136,6 +135,10 @@
     <button id="sair-parede">Voltar</button>
   </div>
   <p class="dica" id="dica"></p>
+</div>
+<div id="tela-cheia" hidden role="dialog" aria-modal="true" aria-label="Pintura em tela cheia">
+  <button class="fechar" id="fechar-cheia" aria-label="Fechar tela cheia">Fechar</button>
+  <figure class="moldura" id="moldura"><div class="vista" id="vista"></div></figure>
 </div>
 
 <script src="obras.js"></script>

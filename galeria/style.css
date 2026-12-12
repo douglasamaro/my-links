@@ -98,6 +98,7 @@ h1 em,h2 em{color:var(--luz)}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#58a36c}
 .st.reservada::before{background:#e3a33b}
 .st.vendida::before{background:#d2645a}
+.st.indisponivel::before{background:#b9b2a8}
 
 /* seções */
 .secao{padding:clamp(90px,12vw,170px) clamp(20px,6vw,96px)}
@@ -136,11 +137,8 @@ h1 em,h2 em{color:var(--luz)}
 .sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;align-items:center;max-width:1340px;margin:0 auto}
 .sobre-foto .tela{aspect-ratio:4/5;width:100%;cursor:default}
 blockquote{font-family:var(--serif);font-size:clamp(36px,4.2vw,64px);line-height:1.04;margin:10px 0 28px}
-#historia p{max-width:34em;color:#45403a}
+#tecnica p{max-width:34em;color:#45403a}
 .sobre h3{font-size:30px;margin:38px 0 18px}
-.pigmentos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px}
-.pigmentos li{display:grid;gap:8px;font-size:14px;color:var(--suave)}
-.pigmentos svg{width:72px;height:56px;overflow:visible}
 .assin-sobre{font-size:clamp(56px,6vw,88px);margin-top:26px}
 
 /* cômodos ilustrados */
@@ -167,13 +165,15 @@ footer p{margin:0}
 #palco{position:fixed;inset:0;z-index:20;background:var(--pal,#f5f1ea);transition:background-color .9s ease}
 #palco .comodo{position:absolute;inset:0;opacity:0;pointer-events:none}
 #palco.na-parede .comodo{pointer-events:auto}
-#tela-aberta{position:absolute;left:0;top:0;transform-origin:0 0;cursor:default}
+#tela-aberta{position:absolute;left:0;top:0;transform-origin:0 0;cursor:zoom-in}
 #palco.lupa #tela-aberta{cursor:none}
 #palco-ui{position:fixed;inset:0;z-index:22;pointer-events:none}
 #palco-ui>*{pointer-events:auto}
 .fechar{position:absolute;top:18px;right:clamp(16px,3vw,40px);border:1px solid var(--linha);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border-radius:99px;padding:10px 20px;min-height:44px;cursor:pointer}
 .fechar::before{content:"✕";margin-right:8px}
-.ficha{position:absolute;right:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);width:min(400px,32vw);display:grid;gap:4px}
+.ficha{position:absolute;right:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);width:min(400px,32vw)}
+.folha{display:grid;gap:4px}
+.puxador{display:none}
 .ficha-col{font-size:14px;margin:0;display:flex;align-items:center;gap:8px}
 .ficha-col::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
 .ficha-titulo{font-size:clamp(42px,4.4vw,72px);margin:6px 0 10px;overflow:hidden;padding-bottom:.08em}
@@ -194,6 +194,15 @@ footer p{margin:0}
 .ficha,.passos{transition:opacity .5s}
 .dica{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;font-size:14px;color:var(--suave);background:rgba(255,255,255,.75);padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .4s;pointer-events:none}
 .dica.on{opacity:1}
+
+/* tela cheia, com moldura preta simples */
+#tela-cheia{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#f6f2ec,#ddd6cb);cursor:zoom-out;touch-action:pinch-zoom}
+#tela-cheia .fechar{z-index:1}
+.moldura{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;box-sizing:content-box;padding:var(--m,20px);background:linear-gradient(135deg,#2b2b2b 0%,#141414 30%,#0b0b0b 70%,#1d1d1d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 1px 1px 0 1px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4),0 14px 28px rgba(30,20,10,.28),0 38px 70px rgba(30,20,10,.22)}
+.moldura::before{content:"";position:absolute;inset:calc(var(--m,20px) * .55);border:1px solid rgba(255,255,255,.05);border-radius:1px;pointer-events:none}
+.vista{position:relative;width:100%;height:100%;background:#222;outline:2px solid #050505}
+.vista>img,.vista>canvas{display:block;width:100%;height:100%;object-fit:cover}
+.vista::after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 7px rgba(0,0,0,.55),inset 0 0 2px rgba(0,0,0,.7),inset -1px -1px 3px rgba(0,0,0,.3);pointer-events:none}
 
 /* versículos */
 .verso{font-family:var(--serif);font-style:italic;line-height:1.25;margin:0;quotes:none}
@@ -262,7 +271,12 @@ html:not(.gl) #palco.lupa #tela-aberta>*{transform:scale(2.6);transform-origin:v
   #etapas li.on{display:block}
   .processo h2{font-size:40px}
   .sobre{grid-template-columns:1fr}
-  .ficha{position:absolute;left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:46vh;overflow:auto;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:18px 20px 80px;border-radius:18px 18px 0 0}
+  /* bottom sheet: rolar os detalhes faz a folha subir até o topo */
+  #palco-ui>.ficha{position:absolute;inset:72px 0 0;transform:none;width:auto;overflow-y:auto;overscroll-behavior:contain;pointer-events:none;scrollbar-width:none}
+  .ficha::-webkit-scrollbar{display:none}
+  .folha{pointer-events:auto;margin-top:calc(54svh - 72px);min-height:100%;box-sizing:border-box;background:#fffdf9;padding:0 20px 60px;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(40,30,20,.14)}
+  .puxador{display:block;position:sticky;top:0;z-index:1;width:calc(100% + 40px);height:28px;margin:0 -20px -4px;border:0;padding:0;background:#fffdf9;border-radius:22px 22px 0 0;cursor:pointer}
+  .puxador::after{content:"";position:absolute;left:50%;top:11px;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:#d9d2c7}
   .ficha-titulo{font-size:40px}
   .passos{bottom:auto;top:18px}
 }

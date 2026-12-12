@@ -14,24 +14,17 @@
 window.SITE = {
   artista: {
     nome: "Douglas Amaro",
-    foto: "", // ex.: "imagens/eu.jpg"
-    // TEXTO PROVISÓRIO: troque pelo seu
-    frase: "Eu pinto para lembrar que a luz sempre volta.",
-    historia: [
-      "Este espaço é para a sua história: onde você cresceu, quando começou a pintar e o que te faz voltar para a tela todos os dias.",
-      "Assim que você me mandar o seu texto, ele entra aqui."
-    ],
-    cidade: "",
-    desde: "",
-    // seus pigmentos preferidos (aparecem como manchas de tinta no "Sobre")
-    pigmentos: [
-      ["Amarelo de Nápoles", "#f6d48b"],
-      ["Rosa quinacridona", "#ee7d8f"],
-      ["Azul cerúleo", "#6fb0de"],
-      ["Verde cinábrio claro", "#9cc97f"],
-      ["Laranja cádmio", "#f59a55"],
-      ["Branco de titânio", "#fbfaf6"]
-    ]
+    foto: "imagens/artista.jpg",
+    frase: "Eu pinto porque a arte é uma expressão da criatividade que o Senhor Deus colocou dentro de cada um de nós.",
+    // a técnica, explicada no "Sobre"
+    tecnica: {
+      titulo: "A técnica: tinta a óleo",
+      texto: [
+        "A tinta a óleo é pigmento moído em óleo de linhaça. Ela seca devagar, pelo contato com o ar, e isso dá tempo de misturar as cores direto na tela, suavizar uma passagem de luz ou voltar a um detalhe no dia seguinte.",
+        "A pintura cresce em camadas: primeiro um esboço e manchas finas, depois camadas cada vez mais encorpadas, cada uma com um pouco mais de óleo que a anterior, para que nada rache com o tempo. Cada camada precisa secar antes da próxima, por isso uma tela pode levar semanas.",
+        "É essa construção em camadas que dá ao óleo a profundidade das cores e um brilho que dura gerações."
+      ]
+    }
   },
 
   contato: {
@@ -68,25 +61,25 @@ window.SITE = {
       texto: "Um barco sozinho, um céu em brasa e um mar escuro. Mesmo à deriva, quem tem esperança tem onde se firmar.",
       tipo: "mar", paleta: ["#c98a52", "#f0c49a", "#f3c35b", "#2f4f7a", "#d2552e"] },
     { id: "jesus-no-barco", colecao: "algo-novo", titulo: "Jesus no barco", ano: "",
-      largura: 30, altura: 20, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
+      largura: 30, altura: 20, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/jesus-no-barco.jpg", link: "",
       versiculo: { texto: "E ele, despertando, repreendeu o vento e disse ao mar: Cala-te, aquieta-te. E o vento se aquietou, e houve grande bonança.", ref: "Marcos 4:39" },
       texto: "A tempestade é real, e as ondas também. Mas a luz já está rompendo as nuvens, porque ele está no barco.",
       tipo: "mar", paleta: ["#9aa3a8", "#ece2a8", "#f2e7b0", "#2f6b6a", "#6b4a3a"] },
     { id: "lampada", colecao: "algo-novo", titulo: "Que nunca falte o óleo", ano: "",
-      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
+      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/lampada.jpg", link: "",
       versiculo: { texto: "Mas as prudentes levaram azeite em suas vasilhas, com as suas lâmpadas.", ref: "Mateus 25:4" },
       texto: "Dez virgens esperavam o noivo com suas lâmpadas. Só as prudentes levaram óleo de reserva, e a chama delas não se apagou na espera. Que nunca falte o óleo.",
       tipo: "abstrato", paleta: ["#4a3a33", "#c4cde0", "#e8d24a", "#6b7a1e", "#2d221d"] },
     { id: "alabastro", colecao: "algo-novo", titulo: "Alabastro", ano: "",
-      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
+      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-vaso.jpg", link: "",
       versiculo: { texto: "E encheu-se a casa do cheiro do unguento.", ref: "João 12:3" },
       texto: "O vaso guardava o perfume mais precioso da casa. Quebrado aos pés de Jesus, encheu tudo de aroma. Nada que é entregue a ele se perde.",
       tipo: "abstrato", paleta: ["#5a2a24", "#e6c08c", "#efe1c5", "#b8b2ab", "#3e1d19"] },
     { id: "alabastro-em-flor", colecao: "algo-novo", titulo: "Alabastro em flor", ano: "",
-      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "disponivel",
+      largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/alabastro-flor.jpg", link: "",
       versiculo: { texto: "Porque eis que passou o inverno; a chuva cessou e se foi; aparecem as flores na terra.", ref: "Cantares 2:11-12" },
       texto: "Do mesmo vaso, agora, brotam flores. Depois do inverno, sempre vem algo novo.",

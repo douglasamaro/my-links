@@ -35,7 +35,7 @@ Cada obra diz a qual coleção pertence com `colecao: "id-da-colecao"`.
 
 ## Sobre e processo
 
-- `artista.frase`, `artista.historia`, `artista.foto` e `artista.pigmentos`
+- `artista.frase`, `artista.foto` e `artista.tecnica` (título e parágrafos sobre a tinta a óleo)
 - `processo`: cinco etapas. Coloque `img` com fotos reais quando tiver.
 
 ## Contato
