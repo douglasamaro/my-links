@@ -70,7 +70,7 @@ window.SITE = {
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
       img: "imagens/lampada.jpg", link: "",
       versiculo: { texto: "Mas as prudentes levaram azeite em suas vasilhas, com as suas lâmpadas.", ref: "Mateus 25:4" },
-      texto: "A lâmpada acesa com óleo transbordando é um convite a nos lembrarmos de que sempre há mais: há mais para conhecer da Palavra, há mais para aprofundar no relacionamento com Deus, há mais para viver. O relacionamento com Jesus não é uma meta que batemos e deixamos de lado. À medida que fazemos brilhar a chama que há em nós, precisamos estar sempre abastecidos de óleo, pois a chama que hoje queima, amanhã, sem óleo, se apaga.",
+      texto: "A lâmpada acesa sem óleo transbordando é um convite a nos lembrarmos de que sempre há mais: há mais para conhecer da Palavra, há mais para aprofundar no relacionamento com Deus, há mais para viver. O relacionamento com Jesus não é uma meta que batemos e deixamos de lado. À medida que fazemos brilhar a chama que há em nós, precisamos estar sempre abastecidos de óleo, pois a chama que hoje queima, amanhã, sem óleo, se apaga.",
       tipo: "abstrato", paleta: ["#4a3a33", "#c4cde0", "#e8d24a", "#6b7a1e", "#2d221d"] },
     { id: "alabastro", colecao: "algo-novo", titulo: "Vaso de Alabastro", ano: "",
       largura: 20, altura: 30, tecnica: "Óleo sobre tela", preco: "Sob consulta", status: "indisponivel",
