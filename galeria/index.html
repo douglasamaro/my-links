@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>/* garante a barra no fim do endereço (/galeria/) para os arquivos carregarem */if(!location.pathname.endsWith('/')&&!/\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algo novo</title>
+<meta name="claude:search" content="Site-galeria de um pintor a óleo, claro e luminoso, com três coleções em salas que passam de lado. O cursor vira uma luz que revela o relevo das pinceladas, e cada troca de obra acontece como uma pincelada por cima. Cada obra traz uma passagem bíblica de esperança. Tem acervo filtrável, a obra aberta com lupa e simulação na parede de uma sala, e o processo de uma tela.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- abertura: a assinatura se escreve sozinha -->
+<div id="abertura" aria-hidden="true">
+  <div class="assin assin-intro"><span>Douglas Amaro</span></div>
+</div>
+
+<div id="luz-parede" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="topo">
+  <a href="#inicio" class="logo assin" data-ir="inicio"><span>Douglas Amaro</span></a>
+  <nav class="salas-nav" id="salas-nav" aria-label="Coleções"></nav>
+  <nav class="menu" aria-label="Seções">
+    <a href="#acervo" data-ir="acervo">Acervo</a>
+    <a href="#processo" data-ir="processo">Processo</a>
+    <a href="#sobre" data-ir="sobre">Sobre</a>
+    <a href="#contato" data-ir="contato" class="cta">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. destaque -->
+  <section id="inicio" class="destaque">
+    <div class="destaque-pin">
+      <div class="destaque-texto">
+        <p class="sobretitulo">Pintura · primeira coleção</p>
+        <h1>Algo <em>novo</em></h1>
+        <blockquote class="lead verso" id="verso-destaque"></blockquote>
+        <p class="dica-luz">Passe a luz pelos quadros para ver as pinceladas.</p>
+        <a href="#salas" class="seta" data-ir="salas">Entrar na galeria</a>
+      </div>
+      <div class="destaque-obra">
+        <div class="tela" id="tela-destaque" role="button" tabindex="0"></div>
+        <p class="legenda" id="legenda-destaque"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. coleções: cada uma é uma sala -->
+  <div id="salas"></div>
+
+  <!-- 3. acervo -->
+  <section id="acervo" class="secao">
+    <div class="cab">
+      <h2>Acervo</h2>
+      <p>Todas as obras num lugar só. Filtre por coleção, disponibilidade e tamanho.</p>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <p class="conta" id="conta" aria-live="polite"></p>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <!-- 4. uma tela nascendo -->
+  <section id="processo" class="processo">
+    <div class="processo-pin">
+      <div class="processo-texto">
+        <h2>Uma tela <em>nascendo</em></h2>
+        <ol id="etapas"></ol>
+        <p class="nota">Imagens ilustrativas do processo. Fotos reais entram aqui depois.</p>
+      </div>
+      <div class="processo-obra"><div class="tela" id="tela-processo"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. sobre -->
+  <section id="sobre" class="secao sobre">
+    <div class="sobre-foto"><div class="tela" id="tela-foto"></div></div>
+    <div class="sobre-texto">
+      <p class="nota">Texto provisório. Ele muda quando você me mandar o seu.</p>
+      <blockquote id="frase"></blockquote>
+      <div id="historia"></div>
+      <h3>Minha paleta</h3>
+      <ul class="pigmentos" id="pigmentos"></ul>
+      <div class="assin assin-sobre"><span>Douglas Amaro</span></div>
+    </div>
+  </section>
+
+  <!-- 7. contato -->
+  <section id="contato" class="contato">
+    <h2>Vamos <em>conversar</em></h2>
+    <ul id="contatos"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="assin"><span>Douglas Amaro</span></div>
+  <p>Obras originais e assinadas.</p>
+</footer>
+
+<!-- obra aberta -->
+<div id="palco" hidden>
+  <div class="comodo" id="comodo"></div>
+  <div class="tela" id="tela-aberta"></div>
+</div>
+<div id="palco-ui" hidden>
+  <button class="fechar" id="fechar" aria-label="Fechar">Fechar</button>
+  <div class="ficha" id="ficha">
+    <p class="ficha-col" id="f-col"></p>
+    <h2 class="ficha-titulo" id="f-titulo"></h2>
+    <blockquote class="verso ficha-verso" id="f-verso" hidden></blockquote>
+    <p class="ficha-meta" id="f-meta"></p>
+    <p class="ficha-preco" id="f-preco"></p>
+    <p class="ficha-texto" id="f-texto"></p>
+    <div class="ficha-acoes">
+      <button id="b-perto" class="btn">De perto</button>
+      <button id="b-parede" class="btn">Na parede</button>
+    </div>
+    <div class="ficha-acoes">
+      <a id="b-interesse" class="btn cheio" target="_blank" rel="noopener">Tenho interesse</a>
+      <a id="b-comprar" class="btn" target="_blank" rel="noopener" hidden>Comprar agora</a>
+    </div>
+    <p class="ficha-contato" id="f-contato"></p>
+  </div>
+  <div class="passos">
+    <button id="ant" aria-label="Obra anterior">←</button>
+    <span id="contador"></span>
+    <button id="prox" aria-label="Próxima obra">→</button>
+  </div>
+  <div class="modo-parede" id="modo-parede">
+    <button data-comodo="sala" class="on">Sala</button>
+    <button data-comodo="quarto">Quarto</button>
+    <button id="sair-parede">Voltar</button>
+  </div>
+  <p class="dica" id="dica"></p>
+</div>
+
+<script src="obras.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="pintura.js"></script>
+<script src="luz.js"></script>
+<script src="comodo.js"></script>
+<script src="galeria.js"></script>
+<script src="obra.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
