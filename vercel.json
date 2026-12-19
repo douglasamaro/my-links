@@ -1,6 +1,6 @@
 {
   "redirects": [
     { "source": "/galeria", "destination": "/", "permanent": false },
-    { "source": "/galeria/:path*", "destination": "/:path*", "permanent": false }
+    { "source": "/galeria/(.*)", "destination": "/", "permanent": false }
   ]
 }
