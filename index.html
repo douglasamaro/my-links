@@ -150,7 +150,6 @@ ul,ol{padding:0;list-style:none}
 .email{display:inline-block;margin-top:6px;font:300 clamp(25px,6.6vw,68px)/1.15 var(--serif);letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;overflow-wrap:anywhere}
 .fim .email{font-size:clamp(24px,6.4vw,52px)}
 .disp{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px}
-.disp>span{font-size:14px;opacity:.7}
 .rodape{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;margin-top:84px;padding-top:8px;border-top:1px solid rgba(239,232,221,.18);font-size:13px}
 .rodape>span:first-child{padding:10px 0;opacity:.7}
 .rodape a{display:inline-block;padding:10px 0;text-underline-offset:.3em;opacity:.7}
@@ -209,11 +208,6 @@ ul,ol{padding:0;list-style:none}
 .mapa i{position:absolute;outline:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.3)}
 .janela.perto .mapa{opacity:1}
 .painel{display:flex;flex-direction:column;gap:14px;padding:10px var(--m) calc(16px + var(--fim))}
-.indice{display:none;align-items:flex-end;gap:12px;--mini:1.25px}
-.indice a{position:relative;display:block;padding-bottom:9px;opacity:.4;transition:opacity .3s}
-.indice a[aria-current]{opacity:1}
-.indice a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor}
-.indice img{width:calc(var(--mini) * var(--l));height:calc(var(--mini) * var(--a));object-fit:cover}
 .sala-col{margin-bottom:6px;font-size:13px;opacity:.7}
 .sala-col a{text-decoration-thickness:1px;text-underline-offset:.3em}
 .sala-cab h1{font-size:clamp(30px,8.4vw,48px);text-wrap:balance}
@@ -225,7 +219,6 @@ ul,ol{padding:0;list-style:none}
 .falas .verso blockquote{font:italic 300 calc(var(--k,1) * clamp(17px,4.6vw,22px))/1.36 var(--serif);text-wrap:pretty;max-width:20em}
 .falas .verso figcaption{margin-top:8px;font-size:13px;font-weight:500;opacity:.66}
 .dica{font-size:14px;opacity:.66;max-width:22em}
-@media (hover:hover){.indice a:hover{opacity:1}}
 @media (min-width:861px),(orientation:landscape) and (max-height:540px){
   .palco{grid-template-rows:none;grid-template-columns:minmax(300px,36%) minmax(0,1fr)}
   .janela{grid-column:2;grid-row:1}
@@ -233,7 +226,6 @@ ul,ol{padding:0;list-style:none}
   .falas{align-items:center}
 }
 @media (min-width:861px){
-  .indice{display:flex}
   .sala-cab h1{font-size:clamp(40px,min(4.4vw,8vh),78px)}
   .sala-info{margin-top:12px;font-size:14px}
   .fala{font-size:calc(var(--k,1) * clamp(22px,min(2.2vw,3.7vh),36px));line-height:1.3;max-width:17em}
@@ -309,22 +301,13 @@ ul,ol{padding:0;list-style:none}
   .controles{gap:28px}
 }
 
-/* obra · a próxima sala */
-.seguir{background:var(--papel)}
-.seguir-prox{--cm:7.2px;display:grid;justify-items:center;gap:14px;padding:72px var(--m) 68px;background:var(--fundo);text-align:center;text-decoration:none}
-.seguir-rot{font-size:13px;font-weight:500;opacity:.72}
-.seguir-quadro{margin:10px 0 6px}
-.seguir-quadro img{width:calc(var(--cm) * var(--l));height:calc(var(--cm) * var(--a));object-fit:cover;box-shadow:0 26px 40px -24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.22);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.seguir-prox b{font-size:clamp(38px,10.5vw,72px)}
-.seguir-prox small{font-size:13px;opacity:.66}
-.seguir-mais{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:12px var(--m) 14px}
-@media (hover:hover){.seguir-prox:hover img{transform:translateY(-6px)}}
+/* obra · continuar na coleção, só em texto */
+.seguir{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 var(--m) 64px;background:var(--papel)}
 @media (min-width:861px){
-  .seguir-prox{--cm:clamp(8px,.95vw,13px);grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:12px;align-items:center;justify-items:start;text-align:left;padding:clamp(88px,10vw,150px) var(--m)}
-  .seguir-quadro{grid-column:2/7;grid-row:1/4;justify-self:end;margin:0}
-  .seguir-rot{grid-column:8/12;grid-row:1;align-self:end}
-  .seguir-prox b{grid-column:8/12;grid-row:2;font-size:clamp(48px,5.6vw,96px)}
-  .seguir-prox small{grid-column:8/12;grid-row:3;align-self:start}
+  .seguir{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--g);padding-bottom:clamp(64px,6vw,96px)}
+  .seguir>*{justify-self:start}
+  .seguir-todas{grid-column:2}
+  .seguir-prox{grid-column:3;justify-self:end}
 }
 
 /* a obra ampliada */
@@ -416,7 +399,6 @@ const nObras = O.filter(o => o.colecao === col.id).length || O.length;
 const srcset = o => `${medio(o)} ${o.largura >= o.altura ? 1600 : 1066}w, ${o.img} ${o.largura >= o.altura ? 2496 : 1664}w`;
 const amax = Math.max(...fila.map(o => +o.altura)), cmax = Math.max(...fila.map(o => Math.max(+o.altura, +o.largura)));
 const fundoDe = o => PAREDES[o.id] || ['#e7e1d6', '#1d2f2d'][fila.indexOf(o) % 2];
-const disponiveis = fila.filter(o => o.status === 'disponivel');
 const anoAtual = new Date().getFullYear();
 
 /* O passeio de cada obra: onde a câmera para (x, y na pintura, de 0 a 1, e a aproximação) e em que palavras o texto
@@ -480,7 +462,7 @@ const fim = () => `
 </footer>`;
 
 const CORES = [['Branca', '#f3f1ec'], ['Areia', '#e2d5c0'], ['Sálvia', '#c9cdb9'], ['Névoa', '#c9d1d7'], ['Grafite', '#3a3936']];
-const paredeHTML = texto => `
+const paredeHTML = (texto, sozinha) => `
 <section class="parede claro" id="na-parede" data-tom="claro" aria-label="Na sua parede">
   <div class="secao-cab"><h2 class="t">Na sua parede</h2><p>${texto}</p></div>
   <div class="parede-grade">
@@ -500,10 +482,10 @@ const paredeHTML = texto => `
       <p class="resumo" aria-live="polite"></p>
     </div>
     <div class="controles">
-      <div class="grupo"><span class="rot">Telas</span><div class="telas">${fila.map(o => `<button class="escolha" type="button" data-sel="${esc(o.id)}" aria-pressed="false" aria-label="${esc(o.titulo)}, ${esc(medida(o))}" title="${esc(o.titulo)}"><img src="${esc(medio(o))}" alt="" style="--l:${o.largura};--a:${o.altura}" decoding="async"></button>`).join('')}</div></div>
+      ${sozinha ? '' : `<div class="grupo"><span class="rot">Telas</span><div class="telas">${fila.map(o => `<button class="escolha" type="button" data-sel="${esc(o.id)}" aria-pressed="false" aria-label="${esc(o.titulo)}, ${esc(medida(o))}" title="${esc(o.titulo)}"><img src="${esc(medio(o))}" alt="" style="--l:${o.largura};--a:${o.altura}" decoding="async"></button>`).join('')}</div></div>`}
       <div class="grupo"><span class="rot">Móvel</span><div class="opcoes"><button class="cena" type="button" data-cena="sofa" aria-pressed="true">Sofá</button><button class="cena" type="button" data-cena="aparador" aria-pressed="false">Aparador</button></div></div>
       <div class="grupo"><span class="rot">Parede</span><div class="opcoes">${CORES.map(([n, c], i) => `<button class="cor" type="button" data-cor="${i}" aria-pressed="false" aria-label="Parede ${n.toLowerCase()}" title="${n}" style="background:${c}"></button>`).join('')}</div></div>
-      <div><button class="link" type="button" data-reorganizar>Reorganizar as telas</button></div>
+      <div><button class="link" type="button" data-reorganizar>${sozinha ? 'Centralizar a tela' : 'Reorganizar as telas'}</button></div>
     </div>
   </div>
 </section>`;
@@ -547,7 +529,6 @@ const paginaInicio = () => `
   <h2 class="t">Contato</h2>
   <p class="contato-txt">Para falar sobre uma obra, escreva para</p>
   <a class="email" href="mailto:${esc(C.email)}">${esc(C.email).replace('@', '<wbr>@')}</a>
-  ${disponiveis.length ? `<div class="disp"><span>Disponível agora</span>${disponiveis.map(o => `<a class="botao" href="${hrefObra(o)}">${esc(o.titulo)}${preco(o) ? ' · ' + esc(preco(o)) : ''}</a>`).join('')}</div>` : ''}
   ${C.whatsapp || C.instagram ? `<div class="disp">${C.whatsapp ? `<a class="link" href="https://wa.me/${esc(zap)}">WhatsApp</a>` : ''}${C.instagram ? `<a class="link" href="https://instagram.com/${esc(C.instagram)}">Instagram</a>` : ''}</div>` : ''}
   <footer class="rodape"><span>© ${anoAtual} ${esc(A.nome)}</span><a href="#/">Voltar ao início</a></footer>
 </section>`;
@@ -571,8 +552,6 @@ ${paredeHTML('As telas aparecem no tamanho real em relação ao móvel e à pare
 ${fim()}`;
 
 /* ---------------- a obra ---------------- */
-const indice = atual => `<nav class="indice" aria-label="Obras da coleção">${fila.map(o => `<a href="${hrefObra(o)}" aria-label="${esc(o.titulo)}"${o === atual ? ' aria-current="page"' : ''}>${miniatura(o)}</a>`).join('')}</nav>`;
-const seguirTile = (o, rot) => { const f = fundoDe(o), t = tomDe(f); return `<a class="seguir-prox ${t}" href="${hrefObra(o)}" style="--fundo:${f}" data-tom="${t}"><span class="seguir-rot">${rot}</span><span class="seguir-quadro">${miniatura(o)}</span><b class="t">${esc(o.titulo)}</b><small>${esc(medida(o))}</small></a>`; };
 function paginaObra(o) {
   const i = fila.indexOf(o), fundo = fundoDe(o), tom = tomDe(fundo), r = roteiro(o), disp = o.status === 'disponivel';
   const falas = [verso(o.versiculo) || `<p class="dica">${toque ? 'Deslize a tela' : 'Role a página'} para ver os detalhes da pincelada.</p>`, ...r.falas.map(f => `<p class="fala">${esc(f)}</p>`)];
@@ -582,7 +561,6 @@ function paginaObra(o) {
   <div class="palco">
     <div class="janela" data-ampliar="${esc(o.id)}"><img class="cam" src="${esc(medio(o))}" alt="${esc(`${o.titulo}, ${o.tecnica}, ${medida(o)}`)}" data-obra="${esc(o.id)}" data-foco decoding="async"><div class="mapa" aria-hidden="true"><img src="${esc(medio(o))}" alt=""><i></i></div></div>
     <div class="painel">
-      ${indice(o)}
       <header class="sala-cab">
         <p class="sala-col"><a href="${hrefCol}">${esc(col.nome)}</a> · ${i + 1} de ${fila.length}</p>
         <h1 class="t" id="titulo-obra">${esc(o.titulo)}</h1>
@@ -613,11 +591,12 @@ function paginaObra(o) {
   </div>
 </section>
 
-${paredeHTML('A tela no tamanho real em relação ao móvel e à parede. Arraste para mudar de lugar, troque o móvel e a cor, ou junte outras obras da coleção.')}
+${paredeHTML('A tela no tamanho real em relação ao móvel e à parede. Arraste para mudar de lugar e troque o móvel e a cor.', true)}
 
-<nav class="seguir" aria-label="Continuar na coleção">
-  ${prox ? seguirTile(prox, 'Próxima obra') : seguirTile(fila[0], 'Voltar à primeira obra')}
-  <div class="seguir-mais">${ant ? `<a class="link" href="${hrefObra(ant)}">Obra anterior: ${esc(ant.titulo)}</a>` : '<span></span>'}<a class="link" href="${hrefCol}">Todas as obras da coleção</a></div>
+<nav class="seguir claro" data-tom="claro" aria-label="Continuar na coleção">
+  ${ant ? `<a class="link" href="${hrefObra(ant)}">Obra anterior: ${esc(ant.titulo)}</a>` : ''}
+  <a class="link seguir-todas" href="${hrefCol}">Todas as obras da coleção</a>
+  ${prox ? `<a class="link seguir-prox" href="${hrefObra(prox)}">Próxima obra: ${esc(prox.titulo)}</a>` : ''}
 </nav>
 ${fim()}`;
 }
