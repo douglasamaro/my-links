@@ -117,7 +117,7 @@ ul,ol{padding:0;list-style:none}
 
 /* início · o pintor */
 .pintor{background:var(--linho);padding:96px var(--m)}
-.retrato{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.04);margin-bottom:40px}
+.retrato{width:100%;height:auto;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.04);margin-bottom:40px}
 .pintor-txt h2{margin-bottom:26px;font-size:clamp(50px,13vw,116px)}
 .frase{font:italic 300 clamp(23px,6vw,38px)/1.28 var(--serif);text-wrap:pretty}
 .bio{display:grid;gap:14px;margin-top:28px;max-width:34em}
@@ -252,7 +252,6 @@ ul,ol{padding:0;list-style:none}
 .ficha-preco{margin-top:30px;font:300 clamp(36px,9.6vw,52px)/1.05 var(--serif);letter-spacing:-.01em}
 .ficha-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:22px}
 .ficha-preco+.ficha-acoes{margin-top:18px}
-.ficha-nota{margin-top:14px;font-size:13px;opacity:.72;max-width:26em}
 .ficha-mais{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
 .texto{border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
 .texto summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-size:15px;font-weight:500;cursor:pointer;list-style:none}
@@ -477,7 +476,7 @@ const fim = () => `
 <footer class="fim escuro" data-tom="escuro">
   <p class="fim-txt">Para falar sobre uma obra, escreva para</p>
   <a class="email" href="mailto:${esc(C.email)}">${esc(C.email).replace('@', '<wbr>@')}</a>
-  <div class="rodape"><span>© ${anoAtual} ${esc(A.nome)} · obras vendidas com certificado de autenticidade</span><span class="rodape-links"><a href="#/">Início</a><a href="${hrefCol}">Coleção</a><a href="#/sobre">Sobre</a></span></div>
+  <div class="rodape"><span>© ${anoAtual} ${esc(A.nome)}</span><span class="rodape-links"><a href="#/">Início</a><a href="${hrefCol}">Coleção</a><a href="#/sobre">Sobre</a></span></div>
 </footer>`;
 
 const CORES = [['Branca', '#f3f1ec'], ['Areia', '#e2d5c0'], ['Sálvia', '#c9cdb9'], ['Névoa', '#c9d1d7'], ['Grafite', '#3a3936']];
@@ -550,7 +549,7 @@ const paginaInicio = () => `
   <a class="email" href="mailto:${esc(C.email)}">${esc(C.email).replace('@', '<wbr>@')}</a>
   ${disponiveis.length ? `<div class="disp"><span>Disponível agora</span>${disponiveis.map(o => `<a class="botao" href="${hrefObra(o)}">${esc(o.titulo)}${preco(o) ? ' · ' + esc(preco(o)) : ''}</a>`).join('')}</div>` : ''}
   ${C.whatsapp || C.instagram ? `<div class="disp">${C.whatsapp ? `<a class="link" href="https://wa.me/${esc(zap)}">WhatsApp</a>` : ''}${C.instagram ? `<a class="link" href="https://instagram.com/${esc(C.instagram)}">Instagram</a>` : ''}</div>` : ''}
-  <footer class="rodape"><span>© ${anoAtual} ${esc(A.nome)} · obras vendidas com certificado de autenticidade</span><a href="#/">Voltar ao início</a></footer>
+  <footer class="rodape"><span>© ${anoAtual} ${esc(A.nome)}</span><a href="#/">Voltar ao início</a></footer>
 </section>`;
 
 /* ---------------- a coleção ---------------- */
@@ -608,7 +607,6 @@ function paginaObra(o) {
       </dl>
       ${disp && preco(o) ? `<p class="ficha-preco">${esc(preco(o))}</p>` : ''}
       <div class="ficha-acoes">${disp ? `<a class="botao" href="${esc(interesse(o))}">Tenho interesse</a>` : `<a class="link" href="${esc(semelhante(o))}">Perguntar por obras semelhantes</a>`}</div>
-      ${disp ? '<p class="ficha-nota">Acompanha certificado de autenticidade assinado pelo artista.</p>' : ''}
       <div class="ficha-mais"><button class="link" type="button" data-ampliar="${esc(o.id)}">Ampliar a pintura</button><button class="link" type="button" data-ir="na-parede">Ver na sua parede</button></div>
     </div>
     ${o.texto || o.versiculo ? `<details class="texto"${mqLargo.matches ? ' open' : ''}><summary>Texto da obra</summary><div class="texto-corpo">${verso(o.versiculo)}${o.texto ? `<p>${esc(o.texto)}</p>` : ''}</div></details>` : ''}
